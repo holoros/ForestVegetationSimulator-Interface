@@ -950,6 +950,9 @@ plot_ba_incr = function(rd, csi, ba.perc.hw, ba.plot) {
 #' @param ddbh.spp.df Dataframe: Species parameter table for diameter increment
 #' @param ddbh.hw.mod.spp.df Dataframe: Species parameter table for diameter increment hardwood form and risk modifier
 #' @param ddbh.sbw.region.df Dataframe: Region/species parameter table for diameter increment SBW modifier
+#' @param use.dg.v143 Logical: Use the FVS-ACD 14.3 diameter increment (default FALSE)
+#' @param esi Numeric: Stand ESI (m; default stand$esi)
+#' @param juris Character: Jurisdiction code (NB, PE, NS, QC; others take ME) for the 14.3 diameter increment (default NA)
 #' @return Dataframe: Tree data with diameter increment calculations
 calc_ddbh = function(tree.data, plot.data, csi = stand$csi, region = stand$region,
                      use.cap.dbh = ops$use.cap.dbh, 
@@ -965,7 +968,10 @@ calc_ddbh = function(tree.data, plot.data, csi = stand$csi, region = stand$regio
                      sbw.dur = ops$sbw.dur, 
                      ddbh.spp.df = ddbh.spp, 
                      ddbh.hw.mod.spp.df = ddbh.hw.mod.spp, 
-                     ddbh.sbw.region.df= ddbh.sbw.region) {
+                     ddbh.sbw.region.df= ddbh.sbw.region,
+                     use.dg.v143 = FALSE,
+                     esi = stand$esi,
+                     juris = NA_character_) {
   
   # tree list names
   tree.data.names= colnames(tree.data)
@@ -983,6 +989,14 @@ calc_ddbh = function(tree.data, plot.data, csi = stand$csi, region = stand$regio
     dplyr::mutate(ddbh = dplyr::case_when(ht<1.3716 ~0,
                                           TRUE ~ddbh(dbh, cr, bal.sw, bal.hw, csi, 
                               ddbh.b0.spp, ddbh.b2.spp, ddbh.b3.spp, ddbh.b4.spp, ht)))
+  
+  # FVS-ACD 14.3 diameter increment (stand ESI, plot RD, jurisdiction); modifiers and constraints below still apply
+  if (isTRUE(use.dg.v143) && isTRUE(is.finite(esi))) {
+    tree = tree %>%
+      dplyr::left_join(plot.data %>% dplyr::select(plot, rd.v143 = rd.mod), by = 'plot') %>%
+      dplyr::mutate(ddbh = ifelse(ht < 1.3716, 0, ddbh_v143(sp, dbh, cr, bal.sw, bal.hw, esi, rd.v143, jur = juris))) %>%
+      dplyr::select(-rd.v143)
+  }
   
   # Calculate modifiers 
   
@@ -1210,6 +1224,64 @@ dht = function(ht, cr, ccfl, csi, dht.b0.spp, dht.b2.spp) {
   dht
 }
 
+#' Calculate FVS-ACD 14.3 height increment
+#'
+#' @param sp Character: Species code (FVS alpha)
+#' @param ht Numeric: Tree height (m)
+#' @param cr Numeric: Crown ratio (proportion 0-1)
+#' @param bal Numeric: Basal area in larger trees (m^2 per ha)
+#' @param ccfl Numeric: Crown competition factor of larger trees
+#' @param esi Numeric: Stand ESI (m)
+#' @param lv.parms Dataframe: Species and species group parameters (default dht.v143)
+#' @param sg.parms Dataframe: Species group ESI parameters (default dht.v143.sg)
+#' @param parms Dataframe: Shared parameters (default dht.v143.parms)
+#' @return Numeric: Annual height increment (m)
+dht_v143 = function(sp, ht, cr, bal, ccfl, esi, lv.parms = dht.v143, sg.parms = dht.v143.sg, parms = dht.v143.parms) {
+  sg = dplyr::case_when(sp %in% c('BF', 'RS', 'BS', 'WS', 'NS') ~ 'SF',
+                        sp %in% c('PB', 'GB', 'BP', 'BT', 'QA', 'PR', 'PC') ~ 'IH',
+                        sp %in% c('WP', 'RN', 'RP', 'JP', 'EH', 'WC', 'TA', 'OS', 'SP', 'NC', 'RC', 'BN', 'SC', 'PP') ~ 'OS',
+                        TRUE ~ 'NH')
+  i = match(sp, lv.parms$level); i = ifelse(is.na(i), match(paste0(sg, '_oth'), lv.parms$level), i)
+  j = match(sg, sg.parms$sg)
+  # linear predictor capped at 3, as in the fit
+  exp(pmin(lv.parms$a[i] + parms$b1 * log(ht) + lv.parms$c[i] * ht + parms$cr * cr + parms$bal * dplyr::coalesce(bal, 0) + parms$ccfl * ccfl / 100 +
+             sg.parms$lnesi[j] * log(esi) + sg.parms$esi[j] * esi, 3))
+}
+
+#' Calculate FVS-ACD 14.3 diameter increment
+#'
+#' @param sp Character: Species code (FVS alpha)
+#' @param dbh Numeric: Diameter at breast height (cm)
+#' @param cr Numeric: Crown ratio (proportion 0-1)
+#' @param bal.sw Numeric: Softwood basal area in larger trees (m^2 per ha)
+#' @param bal.hw Numeric: Hardwood basal area in larger trees (m^2 per ha)
+#' @param esi Numeric: Stand ESI (m)
+#' @param rd Numeric: Plot relative density (rd.mod)
+#' @param lv.parms Dataframe: Species and species group parameters (default ddbh.v143)
+#' @param sg.parms Dataframe: Species group ESI parameters (default ddbh.v143.sg)
+#' @param parms Dataframe: Shared parameters (default ddbh.v143.parms)
+#' @param jur Character: Jurisdiction code of the stand; codes not in jur.parms take the ME reference
+#' @param jur.parms Dataframe: Jurisdiction intercept and ln crown ratio shifts (default ddbh.v143.jur)
+#' @return Numeric: Annual diameter increment (cm)
+ddbh_v143 = function(sp, dbh, cr, bal.sw, bal.hw, esi, rd, lv.parms = ddbh.v143, sg.parms = ddbh.v143.sg, parms = ddbh.v143.parms,
+                     jur = NA_character_, jur.parms = ddbh.v143.jur) {
+  sg = dplyr::case_when(sp %in% c('BF', 'RS', 'BS', 'WS', 'NS') ~ 'SF',
+                        sp %in% c('PB', 'GB', 'BP', 'BT', 'QA', 'PR', 'PC') ~ 'IH',
+                        sp %in% c('WP', 'RN', 'RP', 'JP', 'EH', 'WC', 'TA', 'OS', 'SP', 'NC', 'RC', 'BN', 'SC', 'PP') ~ 'OS',
+                        TRUE ~ 'NH')
+  i = match(sp, lv.parms$level); i = ifelse(is.na(i), match(paste0(sg, '_oth'), lv.parms$level), i)
+  d = pmax(dbh, 1)
+  rd = dplyr::coalesce(rd, 0)
+  # jurisdiction shifts; 0 when absent or unlisted (ME)
+  j = if (is.null(jur.parms)) NA_integer_ else match(jur, jur.parms$juris)
+  ja = if (is.null(jur.parms)) 0 else dplyr::coalesce(jur.parms$a[j], 0)
+  jc = if (is.null(jur.parms)) 0 else dplyr::coalesce(jur.parms$lncr[j], 0)
+  # linear predictor capped at 3, as in the fit
+  exp(pmin(lv.parms$a[i] + parms$b1 * log(d) + lv.parms$c[i] * d + (parms$lncr + jc) * log(pmax(cr, 0.01)) +
+             parms$lnbalsw * log(dplyr::coalesce(bal.sw, 0) + 0.1) + parms$balhw * dplyr::coalesce(bal.hw, 0) +
+             (sg.parms$lnesi[match(sg, sg.parms$sg)] + parms$lnesi.rd * rd) * log(esi) + parms$rd * rd + ja, 3))
+}
+
 #' Calculate height thinning modifier
 #' 
 #' @param sp Character: Species code (FVS alpha)
@@ -1302,6 +1374,8 @@ dht_sbw_mod = function(sp, dbh, ht.top100, cr, dbh.sw.avg, sbw.cdef, b1, b5, b6)
 #' @param region Character: Region code; options are ME, NB, NS, QC (default stand$region)
 #' @param dht.spp.df Dataframe: Species parameter table for height increment (default dht.spp)
 #' @param dht.sbw.spp.df Dataframe: Species parameter table for SBW modifier (default dht.sbw.spp)
+#' @param use.dht.v143 Logical: Use the FVS-ACD 14.3 height increment (default FALSE)
+#' @param esi Numeric: Stand ESI (m; default stand$esi)
 #' @return Dataframe: Tree data with height increment calculations
 calc_dht = function(tree.data, plot.data, csi = stand$csi, 
                     use.cap.ht = ops$use.cap.ht, 
@@ -1316,7 +1390,9 @@ calc_dht = function(tree.data, plot.data, csi = stand$csi,
                     sbw.dur = ops$sbw.dur,
                     region=stand$region,
                     dht.spp.df = dht.spp, 
-                    dht.sbw.spp.df = dht.sbw.spp) {
+                    dht.sbw.spp.df = dht.sbw.spp,
+                    use.dht.v143 = FALSE,
+                    esi = stand$esi) {
   
   # get tree list variable names
   tree.data.names= colnames(tree.data)   
@@ -1329,8 +1405,9 @@ calc_dht = function(tree.data, plot.data, csi = stand$csi,
                                  nomatch = match('99', dht.spp.df$species)), # OH, OS and 99 use b0=0 and b2=0
                   dht.b0.spp = dht.spp.df$dht.b0.spp[idx],
                   dht.b2.spp = dht.spp.df$dht.b2.spp[idx],
-      # Calculate height increment
-      dht = dht(ht, cr, ccfl, csi, dht.b0.spp, dht.b2.spp))
+      # Calculate height increment (FVS-ACD 14.3 form when use.dht.v143 is TRUE)
+      dht = if (isTRUE(use.dht.v143) && isTRUE(is.finite(esi))) dht_v143(sp, ht, cr, bal, ccfl, esi) else
+              dht(ht, cr, ccfl, csi, dht.b0.spp, dht.b2.spp))
   
   # Post-thinning modifier
   if (use.thin.mod == TRUE &
@@ -1705,6 +1782,40 @@ tree_surv_prob = function(sp, dbh, b0, b1, b2) {
   surv.prob
 }
 
+#' Calculate FVS-ACD 14.3 annual tree mortality hazard
+#'
+#' @param sp Character: Species code (FVS alpha)
+#' @param dbh Numeric: Diameter at breast height (cm); size terms use dbh of at least 9.1 cm
+#' @param bal Numeric: Basal area in larger trees (m^2 per ha)
+#' @param eco.l3 Character: CEC Level 3 ecoregion code of the stand; unlisted codes take 0
+#' @param lref Numeric: ln interval length for the interval term (0 = one-year hazard)
+#' @param ysc Numeric: Years since cut (NA = no cut on record; 0 after 20 years)
+#' @return Numeric: Annual mortality hazard
+tree_hazard_v143 = function(sp, dbh, bal, eco.l3 = NA_character_, lref = 0, ysc = NA_real_,
+                            sg.parms = tree.mort.v143, sp.parms = tree.mort.v143.sp, parms = tree.mort.v143.parms,
+                            eco.parms = tree.mort.v143.eco, sf.knots = tree.mort.v143.sfknots) {
+
+  if (is.null(lref) || is.na(lref)) lref = 0
+  sg = dplyr::case_when(sp %in% c('BF', 'RS', 'BS', 'WS', 'NS') ~ 'SF',
+                        sp %in% c('PB', 'GB', 'BP', 'BT', 'QA', 'PR', 'PC') ~ 'IH',
+                        sp %in% c('WP', 'RN', 'RP', 'JP', 'EH', 'WC', 'TA', 'OS', 'SP', 'NC', 'RC', 'BN', 'SC', 'PP') ~ 'OS',
+                        TRUE ~ 'NH')
+  d = pmax(dbh, 9.1)
+  eco = dplyr::coalesce(eco.parms$b[match(eco.l3, eco.parms$l3)], 0)
+
+  b0 = sg.parms$b0[match(sg, sg.parms$sg)]
+  if (!is.null(sp.parms)) b0 = dplyr::coalesce(sp.parms$b0[match(sp, sp.parms$sp)], b0)
+
+  # SF size curve: restricted cubic spline term in D, linear beyond the last knot
+  k = sf.knots
+  q = (pmax(d - k[1], 0)^3 - pmax(d - k[2], 0)^3 * (k[3] - k[1]) / (k[3] - k[2]) +
+         pmax(d - k[3], 0)^3 * (k[2] - k[1]) / (k[3] - k[2])) / (k[3] - k[1])^2 * (sg == 'SF')
+  cutd = ifelse(!is.na(ysc) & ysc >= 0 & ysc <= 20, exp(-log(2) / 5 * ysc), 0)
+
+  exp(b0 + sg.parms$b1[match(sg, sg.parms$sg)] * log(d) + sg.parms$b2[match(sg, sg.parms$sg)] * d +
+        parms$b3 * dplyr::coalesce(bal, 0) / log(d + 1) + parms$bQ * q + parms$bC * cutd + eco + parms$bL * lref)
+}
+
 #' SBW stand mortality modifier 
 #' 
 #' @param ba.plot Numeric: Plot basal area (m^2 per ha)
@@ -1883,6 +1994,10 @@ tsurv_thin_mod = function(sp, ba.perc.rmv, ba.pre.thin, qmd.ratio, year.thin, ye
 #' @param stand.mort.ba.region.df Dataframe: Plot mortality basal area region parameters dataframe (default stand.mort.ba.region)
 #' @param smort.sbw.region.df Dataframe: Plot SBW mortality modifier region parameters dataframe (default smort.sbw.region)
 #' @param tsurv.sbw.region.spp.df Dataframe: Tree-level SBW survival modifier region-species parameters dataframe (default tsurv.sbw.region.spp)
+#' @param use.treemort.v143 Logical: Use the FVS-ACD 14.3 annual tree mortality hazard in place of the stand mortality event (default FALSE)
+#' @param treemort.v143.lref Numeric: ln interval length for the 14.3 hazard interval term (default ln 5)
+#' @param use.treemort.v143.cut Logical: Use the 14.3 years-since-cut term, years since cut = year - thin.year (default FALSE)
+#' @param eco.l3 Character: CEC Level 3 ecoregion code of the stand for the 14.3 hazard (default NA)
 #' @return Dataframe: Tree data with mortality calculations
 calc_mortality = function(tree.data, plot.data, region = stand$region, 
                           use.sbw.mod = ops$use.sbw.mod,
@@ -1898,7 +2013,11 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
                           tsurv.sbw.region.spp.df=tsurv.sbw.region.spp,
                           stand.mort.prob.region.df = stand.mort.prob.region,
                           stand.mort.ba.region.df = stand.mort.ba.region,
-                          smort.sbw.region.df = smort.sbw.region) {
+                          smort.sbw.region.df = smort.sbw.region,
+                          use.treemort.v143 = FALSE,
+                          treemort.v143.lref = log(5),
+                          use.treemort.v143.cut = FALSE,
+                          eco.l3 = NA_character_) {
   
   # tree list names
   tree.data.names= colnames(tree.data)
@@ -2070,6 +2189,15 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
                   tree.mortba.adj = ifelse(stand.mort.ba > 0, tree.mortba / mort.ratio, 0),
                   ba.tree = 0.00007854 * (dbh + ddbh)^2,   
                   dexpf = ifelse(stand.mort.ba > 0, tree.mortba.adj / ba.tree, 0) * mort.mult) # apply mortality multiplier
+  
+  # FVS-ACD 14.3: annual tree hazard replaces the stand event and its allocation (mort.mult not applied)
+  if (isTRUE(use.treemort.v143)) {
+    tree = tree %>%
+      dplyr::mutate(tsurv = pmax(0, pmin(exp(-tree_hazard_v143(sp, dbh, bal, eco.l3 = eco.l3, lref = treemort.v143.lref,
+                                                               ysc = if (isTRUE(use.treemort.v143.cut)) year - thin.year else NA_real_)) *
+                                           tsurv.thin.mod * tsurv.sbw.mod * tsurv.hw.mod, 1.0)),
+                    dexpf = expf * (1 - tsurv))
+  }
   
   # Remove temporary columns
   tree = tree %>%
@@ -2702,6 +2830,14 @@ validate_tree = function(tree) {
 #' @param ingrowth.thrshld Numeric: Ingrowth threshold (default 0.95)
 #' @param ingrowth.tree.id Integer: Ingrowth first tree id (default 5000)
 #' @param use.vol Logical or character: Use Acadian volume calculation. Accepts TRUE/FALSE or 'Yes'/'No'/'Y'/'N' (default FALSE)
+#' @param use.treemort.v143 Logical or character: Use the FVS-ACD 14.3 annual tree mortality hazard (default FALSE)
+#' @param treemort.v143.lref Numeric: ln interval length for the 14.3 hazard interval term (default ln 5)
+#' @param use.treemort.v143.cut Logical or character: Use the 14.3 years-since-cut term (default FALSE)
+#' @param use.dg.v143 Logical or character: Use the FVS-ACD 14.3 diameter increment (default FALSE)
+#' @param use.dht.v143 Logical or character: Use the FVS-ACD 14.3 height increment (default FALSE)
+#' @param sdimax.brms Numeric: Stand SDImax (trees per ha, 25.4 cm); NA uses the Weiskittel and Kuehne (2019) equation (default NA)
+#' @param eco.l3 Character: Stand CEC Level 3 ecoregion code for the 14.3 hazard (default NA)
+#' @param juris Character: Stand jurisdiction code for the 14.3 diameter increment; NA or unlisted codes take ME (default NA)
 #' @return Dataframe: Run options dataframe
 #'
 make_ops = function(verbose = FALSE,
@@ -2724,7 +2860,15 @@ make_ops = function(verbose = FALSE,
                     ingrowth.min.dbh = 3.0,
                     ingrowth.thrshld = 0.95,
                     ingrowth.tree.id = 5000,
-                    use.vol = FALSE) {
+                    use.vol = FALSE,
+                    use.treemort.v143 = FALSE,
+                    treemort.v143.lref = log(5),
+                    use.treemort.v143.cut = FALSE,
+                    use.dg.v143 = FALSE,
+                    use.dht.v143 = FALSE,
+                    sdimax.brms = NA_real_,
+                    eco.l3 = NA_character_,
+                    juris = NA_character_) {
   
   # Convert strings to logical-- in case someone redefines TRUE and FALSE 
   char_to_logical = function(x) {
@@ -2760,13 +2904,22 @@ make_ops = function(verbose = FALSE,
                    ingrowth.min.dbh = ingrowth.min.dbh,
                    ingrowth.thrshld = ingrowth.thrshld,
                    ingrowth.tree.id = as.integer(ingrowth.tree.id),
-                   use.vol=use.vol) %>%
+                   use.vol=use.vol,
+                   use.treemort.v143 = char_to_logical(use.treemort.v143),
+                   treemort.v143.lref = treemort.v143.lref,
+                   use.treemort.v143.cut = char_to_logical(use.treemort.v143.cut),
+                   use.dg.v143 = char_to_logical(use.dg.v143),
+                   use.dht.v143 = char_to_logical(use.dht.v143),
+                   sdimax.brms = sdimax.brms,
+                   eco.l3 = as.character(eco.l3),
+                   juris = as.character(juris)) %>%
     dplyr::mutate(dplyr::across(c(verbose, use.cap.dbh, use.cap.ht, use.sbw.mod, 
-                                  use.thin.mod, use.hw.mod, use.ingrowth), 
+                                  use.thin.mod, use.hw.mod, use.ingrowth,
+                                  use.treemort.v143, use.treemort.v143.cut, use.dg.v143, use.dht.v143), 
                                 as.logical),
                   dplyr::across(c(sbw.cdef, sbw.yr, sbw.dur, thin.ba.perc.rmv, 
                                   thin.ba.pre, thin.qmd.ratio, thin.year, 
-                                  ingrowth.min.dbh, ingrowth.thrshld), 
+                                  ingrowth.min.dbh, ingrowth.thrshld, treemort.v143.lref, sdimax.brms), 
                                 as.numeric))
   
   # rtn.vars as a list column 
@@ -2800,7 +2953,8 @@ validate_ops = function(ops) {
                       'use.thin.mod', 'thin.ba.perc.rmv', 'thin.ba.pre', 
                       'thin.qmd.ratio', 'thin.year', 'use.hw.mod', 
                       'use.ingrowth', 'ingrowth.min.dbh', 'ingrowth.thrshld', 
-                      'use.vol')
+                      'use.vol', 'use.treemort.v143', 'treemort.v143.lref', 'use.treemort.v143.cut',
+                      'use.dg.v143', 'use.dht.v143', 'sdimax.brms', 'eco.l3', 'juris')
   
   missing.fields = setdiff(required.fields, names(ops))
   
@@ -2810,7 +2964,8 @@ validate_ops = function(ops) {
   }
   
   logical.fields = c('verbose', 'use.cap.dbh', 'use.cap.ht', 'use.sbw.mod', 
-                     'use.thin.mod', 'use.hw.mod', 'use.ingrowth', 'use.vol')
+                     'use.thin.mod', 'use.hw.mod', 'use.ingrowth', 'use.vol',
+                     'use.treemort.v143', 'use.treemort.v143.cut', 'use.dg.v143', 'use.dht.v143')
   
   invalid.logical = logical.fields[!sapply(ops[logical.fields], function(x) is.logical(x) && !is.na(x))]
   
@@ -2821,7 +2976,7 @@ validate_ops = function(ops) {
   
   numeric.fields = c('sbw.cdef', 'sbw.yr', 'sbw.dur', 'thin.ba.perc.rmv', 
                      'thin.ba.pre', 'thin.qmd.ratio', 'thin.year', 
-                     'ingrowth.min.dbh', 'ingrowth.thrshld')
+                     'ingrowth.min.dbh', 'ingrowth.thrshld', 'treemort.v143.lref', 'sdimax.brms')
   
   invalid.numeric = numeric.fields[!sapply(ops[numeric.fields], is.numeric)]
   
@@ -3133,9 +3288,10 @@ calc_plot_summary = function(tree.data) {
 #' @param tree.data Dataframe: Tree list for DBH range calculations
 #' @param csi Numeric: Climate site index (m)
 #' @param elev Numeric: Elevation (m)
+#' @param sdi.max.stand Numeric: Stand SDImax supplied by the user (trees per ha, 25.4 cm); replaces the equation values when above 0 (default NA)
 #' @return Dataframe: Input data with added SDI max columns (sdi.max, sdi.max.all)
 #'
-calc_sdi_max = function(plot.data, tree.data, csi, elev) {
+calc_sdi_max = function(plot.data, tree.data, csi, elev, sdi.max.stand = NA_real_) {
   
   # Check required columns in plot.data
   required.cols = c('plot', 'ba.perc.hw', 'meansg')
@@ -3192,6 +3348,11 @@ calc_sdi_max = function(plot.data, tree.data, csi, elev) {
                                                                    csi), 
                                                 sdi_max(meansg))) %>%
     dplyr::select(-dbh.range, -dbh.range.all, -spp.div)
+  
+  # FVS-ACD 14.3: user-supplied stand SDImax (ops$sdimax.brms)
+  if (length(sdi.max.stand) == 1 && isTRUE(is.finite(sdi.max.stand) && sdi.max.stand > 0)) {
+    plot.smry = plot.smry %>% dplyr::mutate(sdi.max = sdi.max.stand, sdi.max.all = sdi.max.stand)
+  }
   
   plot.smry
 }
@@ -3315,7 +3476,8 @@ AcadianGYOneStand = function(tree, stand, ops)
     calc_sdi_max(plot.data = ., 
                  tree.data = tree, 
                  csi = stand$csi, 
-                 elev = stand$elev) %>% 
+                 elev = stand$elev,
+                 sdi.max.stand = ops$sdimax.brms) %>% 
     # Relative density
     dplyr::mutate(rd.mod = calc_relative_density(sdi, 
                                           sdi.all, 
@@ -3399,7 +3561,10 @@ AcadianGYOneStand = function(tree, stand, ops)
               thin.year = ops$thin.year,
               sbw.cdef = ops$sbw.cdef,
               sbw.yr = ops$sbw.yr,
-              sbw.dur = ops$sbw.dur)
+              sbw.dur = ops$sbw.dur,
+              use.dg.v143 = ops$use.dg.v143,
+              esi = stand$esi,
+              juris = ops$juris)
  
 ##### Height increment ####  
   tree= tree %>%
@@ -3415,7 +3580,9 @@ AcadianGYOneStand = function(tree, stand, ops)
              sbw.cdef = ops$sbw.cdef,
              sbw.yr = ops$sbw.yr,
              sbw.dur = ops$sbw.dur,
-             region = stand$region)
+             region = stand$region,
+             use.dht.v143 = ops$use.dht.v143,
+             esi = stand$esi)
 
 #### Crown recession ####
   tree= tree %>%
@@ -3446,7 +3613,11 @@ AcadianGYOneStand = function(tree, stand, ops)
                    thin.year = ops$thin.year,
                    sbw.cdef = ops$sbw.cdef,
                    sbw.yr = ops$sbw.yr,
-                   sbw.dur = ops$sbw.dur)
+                   sbw.dur = ops$sbw.dur,
+                   use.treemort.v143 = ops$use.treemort.v143,
+                   treemort.v143.lref = ops$treemort.v143.lref,
+                   use.treemort.v143.cut = ops$use.treemort.v143.cut,
+                   eco.l3 = ops$eco.l3)
   
 #### Ingrowth ####
   if(ops$use.ingrowth == TRUE){

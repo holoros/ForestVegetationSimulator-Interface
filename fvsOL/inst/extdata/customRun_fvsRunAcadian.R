@@ -37,6 +37,11 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
  
 
  
+  # runOps value or default; per-stand values may be named by stand id
+  ro = function(x, d) if (is.null(x) || length(x) == 0 || all(is.na(x))) d else x
+  ro_stand = function(x, id) { if (is.null(x) || length(x) == 0) return(NA)
+    if (!is.null(names(x)) && id %in% names(x)) x[[id]] else if (is.null(names(x))) x[[1]] else NA }
+
   # Convert Shiny app selections using make_ops()
   if(!is.null(runOps)){
  
@@ -49,7 +54,12 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
                    sbw.cdef = runOps$uiAcadianSBWCDEF,
                    sbw.yr = runOps$uiAcadianSBW.YR,
                    sbw.dur = runOps$uiAcadianSBW.DUR,
-                   use.vol = runOps$uiAcadianVolume == 'Acadian')
+                   use.vol = runOps$uiAcadianVolume == 'Acadian',
+                   use.treemort.v143 = ro(runOps$uiAcadianTreeMort143, FALSE),   # Yes converts to TRUE
+                   treemort.v143.lref = as.numeric(ro(runOps$uiAcadianTreeMortLref, log(5))),
+                   use.treemort.v143.cut = ro(runOps$uiAcadianTreeMortCut, FALSE),
+                   use.dg.v143 = ro(runOps$uiAcadianDG143, FALSE),
+                   use.dht.v143 = ro(runOps$uiAcadianDHT143, FALSE))
   
     }else{
     # make ops will use all defaults
@@ -213,6 +223,12 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
     stdInfo = fvsGetEventMonitorVariables(c("site","year","cendyear","elev"))
     std.id  = fvsGetStandIDs()
     
+    # FVS-ACD 14.3 per-stand inputs from runOps (one value, or values named by stand id)
+    sid.ro = trimws(std.id[['standid']])
+    .GlobalEnv$ops$sdimax.brms = suppressWarnings(as.numeric(ro_stand(runOps$uiAcadianSDIMAX, sid.ro)))
+    .GlobalEnv$ops$eco.l3 = as.character(ro_stand(runOps$uiAcadianECO, sid.ro))
+    .GlobalEnv$ops$juris = toupper(trimws(as.character(ro_stand(runOps$uiAcadianJURIS, sid.ro))))
+    
     # CSI
     csi = fvsGetEventMonitorVariables("csi")
     if (is.na(csi)) {
@@ -228,6 +244,8 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
                                 elev = elev, 
                                 region = 'ME')
     
+    .GlobalEnv$stand$esi = as.numeric(stdInfo[['site']]) * FTtoM   # stand site index (m), read as ESI by the 14.3 increments
+    
      if(!exists('stand')){
        cat("\n=== !!!!!!!!! stand object failed !!!!!!!!! ===\n")
      }else{
@@ -240,7 +258,7 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
      
      
     #set/reset THINMOD based on pre and post event monitor variables
-    if (ops$use.thin.mod == TRUE)
+    if (ops$use.thin.mod == TRUE || isTRUE(ops$use.treemort.v143.cut))   # thin.year also feeds the 14.3 cut term
     {
       thinning = fvsGetEventMonitorVariables(c("bba","aba","badbh","aadbh","rtpa"))
       if (thinning["rtpa"] > 0) {
