@@ -1,0 +1,22 @@
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+E4r, convergence 0  delta 0.44 ; largest change from the script 20 refit 0.000371 
+      b0       ls        s      xrd     lbyi       pl 
+-3.33597  0.25691 -0.02841 -2.19045  0.51596  1.31258 
+
+check against Table 2: b4 0.516  b5 1.313 
+intervals 5114 ; with rainfall, temperature and available water: 5111 on 94 plots; by origin: 0 1090 1 4021 
+Spearman correlation of ln BYI with rain, temp, aws over plots: 0.38 -0.19 0.28 
+byi         site coefficients 0.515 ; in-sample weighted SSE 6839.9 ; held-out RMSE 1.1391 (natural 0.4583, planted 1.2618) bias 0.0251 (natural -0.0261, planted 0.0390) ; by source DOFAW 0.398, FIA 0.505, KMR PSP 1.688, PSP 1.243
+none        site coefficients  ; in-sample weighted SSE 8073.0 ; held-out RMSE 1.1455 (natural 0.4688, planted 1.2682) bias 0.0797 (natural -0.0315, planted 0.1098) ; by source DOFAW 0.507, FIA 0.491, KMR PSP 1.207, PSP 1.280
+env         site coefficients -0.249 -0.934 0.667 ; in-sample weighted SSE 6751.6 ; held-out RMSE 1.1410 (natural 0.4828, planted 1.2616) bias -0.0025 (natural -0.0528, planted 0.0112) ; by source DOFAW 0.569, FIA 0.525, KMR PSP 1.533, PSP 1.241
+env_noBYI   site coefficients -0.294 -0.956 0.807 ; in-sample weighted SSE 6854.3 ; held-out RMSE 1.1579 (natural 0.4848, planted 1.2808) bias -0.0040 (natural -0.0567, planted 0.0103) ; by source DOFAW 0.656, FIA 0.531, KMR PSP 1.561, PSP 1.247
+none_noBYI  site coefficients  ; in-sample weighted SSE 8714.3 ; held-out RMSE 1.1626 (natural 0.4758, planted 1.2871) bias 0.1173 (natural -0.0228, planted 0.1552) ; by source DOFAW 0.573, FIA 0.499, KMR PSP 1.233, PSP 1.291
+        model     rmse pct_vs_byi
+       <char>    <num>      <num>
+1:        byi 1.139054       0.00
+2:       none 1.145545       0.57
+3:        env 1.141006       0.17
+4:  env_noBYI 1.157939       1.66
+5: none_noBYI 1.162626       2.07
