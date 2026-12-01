@@ -8,7 +8,7 @@ Two files are the model: `koa_rdbyi_equations.csv`, which holds every coefficien
 
 This README describes 1.15.1 only. `CHANGELOG.md` lists every version from 1.12.2 with its reasons, and `HISTORY.md` keeps the full README as it stood at 1.15.1 before this rewrite, including the 1.13.0 to 1.14.1 sections, the 1.13.0 domain of use and the preregistered SDImax criteria. `METHODS_SUMMARY.md` describes 1.13.0 and is retained for provenance.
 
-What changed in 1.15.1: the Biomass Yield Index (BYI) was recomputed with out-of-bag predictions at the 36 US Forest Service FIA plots (69 growth subplots) that had trained the BYI forests, 474 duplicate rows were removed from the frame of the BYI biomass equation, and every BYI-dependent equation was refit with its form unchanged. Natural-stand BYI levels (10th, 50th and 90th percentiles of plots) are now 170, 317 and 400 Mg ha⁻¹ and planted levels 116, 159 and 308 Mg ha⁻¹. BYI is a relative productivity index on the Mg ha-1 scale of the biomass frame, in which each subplot's biomass is its contribution to the plot total.
+What changed in 1.15.1: the Biomass Yield Index (BYI) was recomputed with out-of-bag predictions at the 36 US Forest Service FIA plots (69 growth subplots) that had trained the BYI forests, 474 duplicate rows were removed from the frame of the BYI biomass equation, and every BYI-dependent equation was refit with its form unchanged. Natural-stand BYI levels (10th, 50th and 90th percentiles of plots) are now 170, 317 and 400 Mg ha⁻¹ and planted levels 116, 159 and 308 Mg ha⁻¹. BYI is an index of site productivity expressed in Mg ha-1.
 
 ## Domain of use
 
