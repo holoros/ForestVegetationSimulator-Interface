@@ -1,0 +1,64 @@
+# 88_open_items_v144.R  Open referee items for manuscript v144 (aggregates only; no plot or installation identifier is printed or written).
+# (a) equivalence tests at each benchmark plot's longest horizon with Eqs. 2, 5 and 7 refitted without the plot's installation fold (script 28a folds),
+#     by origin, with the smallest passing region; (b) recalibration of the Monte Carlo bands: the variance of the plot mortality multiplier (phi) and then
+#     the sd of the plot increment multiplier (tau) are scaled until the nominal 90% band of survival and of QMD holds 90% of held-out observations, with the
+#     scale chosen without each installation fold and scored on it; (c) Table 4 scenarios with the recalibrated draws; (d) Table 4 scenarios with the
+#     height coefficients drawn from the joint bootstrap of script 45 (J1) in place of their estimates; (e) planted scenarios from the list of record scaled to
+#     1,600 and 1,200 stems per ha. Equations of record are not refitted. Everything up to section (3) of script 51 is evaluated unchanged.
+L51 <- readLines("~/jobs/koa_1150_20261121/scripts/51_j1_items.R"); eval(parse(text = L51[1:(grep("^# ---- \\(3\\) Monte Carlo bands", L51) - 1)]))
+NC <- as.integer(Sys.getenv("KOA_CORES", "48")); ND <- as.integer(Sys.getenv("KOA_NDRAW", "1000")); NDc <- as.integer(Sys.getenv("KOA_NDRAW_COV", "300")); set.seed(88)
+FK <- readRDS("out/check28a.rds")$FK; names(FK) <- sapply(FK, function(z) as.character(z$k)); fo <- setNames(P$fold, P$pid); stopifnot(all(sapply(PI, function(x) as.character(fo[[x$p]]) %in% names(FK))))
+# ---- (a) equivalence, held-out equations ----
+bho <- rbindlist(lapply(PI, function(x) { q <- FK[[as.character(fo[[x$p]])]]; z <- simx(x$L$DBH, x$L$HT, x$L$EXPF_c, x$byi, x$pl, max(x$obs$h), s1p(q$bs, log(x$byi), x$pl), q$bg, q$bm); cbind(pid = x$p, planted = x$pl, x$obs, p_surv = z[x$obs$h + 1, "TPH"] / x$N0, p_qmd = z[x$obs$h + 1, "QMD"], p_ba = z[x$obs$h + 1, "BA"]) }))
+eqt <- function(b) { last <- b[, .SD[which.max(h)], by = pid]; rbindlist(lapply(list(all = last, planted = last[planted == 1], natural = last[planted == 0]), function(x) rbind(cbind(var = "survival", equiv_boot(x$o_surv, x$p_surv, x$pid)), cbind(var = "QMD", equiv_boot(x$o_qmd, x$p_qmd, x$pid)), cbind(var = "BA", equiv_boot(x$o_ba, x$p_ba, x$pid)))), idcol = "set") }
+EQ <- rbind(cbind(equations = "of record (S1 out of fold)", eqt(bench)), cbind(equations = "Eqs. 2, 5, 7 held out", eqt(bho))); fwrite(EQ, "out/open88_equivalence.csv")
+cat("\n(a) equivalence at each plot's longest horizon, 25% region, 2,000 plot resamples, 90% intervals\n"); print(EQ[, lapply(.SD, function(x) if (is.numeric(x)) round(x, 3) else x)])
+cat("held-out RMSE check (28a: surv 0.128, QMD 3.00, BA 7.13):", round(sqrt(mean((bho$o_surv - bho$p_surv)^2)), 3), round(sqrt(mean((bho$o_qmd - bho$p_qmd)^2)), 2), round(sqrt(mean((bho$o_ba - bho$p_ba)^2)), 2), "\n")
+# ---- (b) recalibration of the bands ----
+draw2 <- function(lbyi, pl, site, cphi = 1, ctau = 1) { k <- K[sample(nrow(K), 1), ]; t2 <- log(1 + (FT$tau * ctau)^2); ph <- FT$phi * cphi
+  list(sm = s1p(k[kS], lbyi, pl) * (if (site) exp(rnorm(1, 0, FT$s1_resid_sd)) else 1), bg = k[kG], bm = k[kM], R = exp(rnorm(1, 0, sqrt(t2)) - t2 / 2), ph = rgamma(1, 1 / ph, 1 / ph)) }
+covrun <- function(cphi, ctau) rbindlist(parallel::mclapply(seq_along(PI), function(j) { x <- PI[[j]]; hh <- max(x$obs$h); ob <- x$obs[h == hh]; q0 <- FK[[as.character(fo[[x$p]])]]
+  rbindlist(lapply(c(FALSE, TRUE), function(site) { dr <- rbindlist(lapply(seq_len(NDc), function(k) { q <- draw2(log(x$byi), x$pl, site, cphi, ctau)
+      q$sm <- if (!site) q$sm * SMO[[x$p]] / s1p(bs, log(x$byi), x$pl) else q$sm * s1p(q0$bs, log(x$byi), x$pl) / s1p(bs, log(x$byi), x$pl)
+      gb <- unname(q$bg) + unname(q0$bg) - unname(bg); gm <- unname(q$bm) + unname(q0$bm) - unname(bm); names(gb) <- names(bg); names(gm) <- names(bm)
+      z <- simx(x$L$DBH, x$L$HT, x$L$EXPF_c, x$byi, x$pl, hh, q$sm, gb, gm, q$R, FT$sigma, FT$delta, q$ph)[hh + 1, ]; ps <- min(max(z[["TPH"]] / x$N0, 0), 1); sb <- rbinom(1, x$n0, ps) / x$n0
+      data.table(surv = sb, qmd = z[["QMD"]], ba = z[["BA"]] * sb / max(ps, 1e-9)) }))
+    data.table(fold = fo[[x$p]], planted = x$pl, h = hh, site_dev = site, var = c("surv", "qmd", "ba"), obs = c(ob$o_surv, ob$o_qmd, ob$o_ba), lo = sapply(dr, quantile, .05, na.rm = TRUE), hi = sapply(dr, quantile, .95, na.rm = TRUE)) })) }, mc.cores = NC, mc.set.seed = TRUE))[, `:=`(cphi = cphi, ctau = ctau, inside = obs >= lo & obs <= hi)]
+pickc <- function(D, by) { s <- D[, .(cov = mean(inside)), by = by][order(get(by))]; ok <- s[cov >= 0.90]; if (nrow(ok)) min(ok[[by]]) else s[[by]][which.max(s$cov)] }
+cvcal <- function(D, by) mean(unlist(lapply(sort(unique(D$fold)), function(k) { ck <- pickc(D[fold != k], by); D[fold == k & get(by) == ck, inside] })))
+CP <- rbindlist(lapply(c(1, 2, 4, 6, 8, 12, 16, 24, 32, 48), covrun, ctau = 1))
+cat("\n(b1) coverage of the nominal 90% band, held-out equations, by scale on phi (mortality multiplier variance; phi of record", round(FT$phi, 4), ")\n")
+print(dcast(CP[, .(coverage = round(mean(inside), 3)), by = .(site_dev, var, cphi)], site_dev + cphi ~ var, value.var = "coverage")); print(dcast(CP[var == "surv", .(coverage = round(mean(inside), 3), width = round(mean(hi - lo), 3)), by = .(site_dev, planted, cphi)], site_dev + cphi ~ planted, value.var = c("coverage", "width")))
+cs <- pickc(CP[var == "surv" & site_dev == FALSE], "cphi"); cat("scale on phi chosen on all plots (no site deviation):", cs, "; with site deviation:", pickc(CP[var == "surv" & site_dev == TRUE], "cphi"), "; planted plots only:", pickc(CP[var == "surv" & site_dev == FALSE & planted == 1], "cphi"), "\n")
+cat("survival coverage with the scale chosen without each installation fold and scored on it: all", round(cvcal(CP[var == "surv" & site_dev == FALSE], "cphi"), 3), " with site deviation", round(cvcal(CP[var == "surv" & site_dev == TRUE], "cphi"), 3), " planted only", round(cvcal(CP[var == "surv" & site_dev == FALSE & planted == 1], "cphi"), 3), "\n")
+CT <- rbindlist(lapply(c(1, 1.25, 1.5, 1.75, 2, 2.5, 3), covrun, cphi = cs))
+cat("\n(b2) coverage by scale on tau (sd of the plot increment multiplier; tau of record", round(FT$tau, 4), ") at phi scale", cs, "\n"); print(dcast(CT[, .(coverage = round(mean(inside), 3)), by = .(site_dev, var, ctau)], site_dev + ctau ~ var, value.var = "coverage"))
+ts <- pickc(CT[var == "qmd" & site_dev == FALSE], "ctau"); cat("scale on tau chosen on all plots:", ts, "; QMD coverage with the scale chosen without each fold and scored on it:", round(cvcal(CT[var == "qmd" & site_dev == FALSE], "ctau"), 3), "\n")
+FIN <- CT[ctau == ts]; cat("coverage at the chosen pair (phi x", cs, ", tau x", ts, "):\n"); print(dcast(FIN[, .(plots = .N, coverage = round(mean(inside), 3), width = round(mean(hi - lo), 2)), by = .(site_dev, var, planted)], site_dev + var ~ planted, value.var = c("plots", "coverage", "width"))); print(FIN[, .(plots = .N, coverage = round(mean(inside), 3), width = round(mean(hi - lo), 2)), by = .(site_dev, var)])
+fwrite(rbind(CP, CT)[, .(cphi, ctau, fold, planted, h, site_dev, var, obs, lo, hi, inside)], "out/open88_coverage_grid.csv")
+# ---- (c) (d) (e) scenarios ----
+BT45 <- readRDS("out/boot_round4_45.rds")$J1; HB <- BT45[BT45[, "conv"] == 0 & complete.cases(BT45[, 1:8]), 1:8, drop = FALSE]; stopifnot(identical(colnames(HB), names(thB))); cat("\nheight bootstrap rows (J1, script 45):", nrow(HB), "\n")
+kh3t <- function(th, d, byi) 1.37 + (exp(th[[1]] + th[[2]] * log(byi)) - 1.37) * (1 - exp(-exp(th[[7]]) * d))^exp(th[[8]])
+hB2t <- function(th, H, x, lb, pl) { H <- pmax(H, 0.5); A. <- exp(th[[1]] + th[[2]] * lb); cc <- exp(th[[4]]); pmax(cc * exp(th[[3]] + th[[6]] * pl) * H * ((A. / H)^(1 / cc) - 1), 0) * exp(th[[5]] * x) }
+simx2 <- function(dbh, ht, ex, byi, pl, years, sm, bg. = bg, bm. = bm, R = 1, sig = 0, dl = 0, ph = 1, ing = NULL, th = thB) { out <- matrix(NA_real_, years + 1, 7, dimnames = list(NULL, c("BA", "TPH", "QMD", "HT", "VOL", "RD", "SDI")))
+  for (y in 0:years) { s <- koa_stand(dbh, ht, ex); out[y + 1, ] <- c(s$BA, s$TPH, s$QMD, s$HT, 0.40 * s$BA * s$HT, s$SDI / sm, s$SDI); if (y == years) break
+    bal <- koa_bal(dbh, s$ba); rd <- s$SDI / sm; g <- as.numeric(exp(xm(dbh, bal, s$BA, s$SDI, sm, byi, pl) %*% bg.)) * R; if (sig > 0) { s2 <- log(1 + (sig * pmax(g, 0.01)^(dl - 1))^2); g <- g * exp(rnorm(length(g), 0, sqrt(s2)) - s2 / 2) }
+    pm <- 1 - exp(-ph * exp(as.numeric(cbind(1, log(dbh + 1), dbh, dbh^2, bal, log(max(rd, 0.001)), log(byi), pl) %*% bm.))); ht <- ht + hB2t(th, ht, bal / max(s$BA, 1e-6) * rd, log(byi), pl); dbh <- dbh + g; ex <- ex * (1 - pm); if (!is.null(ing)) { ni <- ing(s$QMD); if (is.finite(ni) && ni > 0) { dbh <- c(dbh, 12.7); ht <- c(ht, kh3t(th, 12.7, byi)); ex <- c(ex, ni) } } }
+  out }
+VARS <- c("BA", "TPH", "QMD", "HT", "VOL", "RD"); YR <- c(0, 10, 20, 40, 100)
+MCF2 <- function(site, cphi = 1, ctau = 1, hdraw = FALSE, n0 = NA, rows = seq_len(nrow(SC))) rbindlist(parallel::mclapply(rows, function(i) { L <- getL(SC$planted[i]); ex <- if (is.na(n0)) L$EXPF_c else L$EXPF_c * n0 / sum(L$EXPF_c)
+  pt <- simx2(L$DBH, L$HT, ex, SC$byi[i], SC$planted[i], 100, SC$sdimax[i], ing = IG(SC$planted[i]))
+  dr <- simplify2array(lapply(seq_len(ND), function(k) { q <- draw2(log(SC$byi[i]), SC$planted[i], site, cphi, ctau); simx2(L$DBH, L$HT, ex, SC$byi[i], SC$planted[i], 100, q$sm, q$bg, q$bm, q$R, FT$sigma, FT$delta, q$ph, ing = if (SC$planted[i] == 0) IGd() else NULL, th = if (hdraw) HB[sample(nrow(HB), 1), ] else thB) }))
+  rbindlist(lapply(VARS, function(v) data.table(planted = SC$planted[i], level = SC$level[i], byi = SC$byi[i], site_dev = site, year = 0:100, var = v, point = pt[, v], p05 = apply(dr[, v, ], 1, quantile, .05, na.rm = TRUE), p50 = apply(dr[, v, ], 1, median, na.rm = TRUE), p95 = apply(dr[, v, ], 1, quantile, .95, na.rm = TRUE))))[year %in% YR] }, mc.cores = 6, mc.set.seed = TRUE))
+pr <- which(SC$planted == 1); CFG <- list(base = list(), height_drawn = list(hdraw = TRUE), recalibrated = list(cphi = cs, ctau = ts), recal_height = list(cphi = cs, ctau = ts, hdraw = TRUE), planted_1600 = list(n0 = 1600, rows = pr), planted_1200 = list(n0 = 1200, rows = pr), planted_1600_recal = list(n0 = 1600, rows = pr, cphi = cs, ctau = ts, hdraw = TRUE))
+RUN <- CJ(cfg = names(CFG), site = c(FALSE, TRUE), sorted = FALSE)
+MC <- rbindlist(parallel::mclapply(seq_len(nrow(RUN)), function(r) cbind(cfg = RUN$cfg[r], do.call(MCF2, c(list(site = RUN$site[r]), CFG[[RUN$cfg[r]]]))), mc.cores = min(nrow(RUN), max(1, NC %/% 6)), mc.set.seed = TRUE)); fwrite(MC, "out/open88_scenarios.csv")
+fmt <- function(p, l, h, d = 1) sprintf(paste0("%.", d, "f (%.", d, "f to %.", d, "f)"), p, l, h)
+tab <- function(cf, sd) { t4 <- dcast(MC[cfg == cf & site_dev == sd & year %in% c(20, 40, 100)], planted + level + byi + year ~ var, value.var = c("point", "p05", "p95")); t4[order(planted, byi, year), .(origin = ifelse(planted == 1, "planted", "natural"), BYI = round(byi), year, BA = fmt(point_BA, p05_BA, p95_BA), QMD = fmt(point_QMD, p05_QMD, p95_QMD), TPH = fmt(point_TPH, p05_TPH, p95_TPH, 0), HT = fmt(point_HT, p05_HT, p95_HT), VOL = fmt(point_VOL, p05_VOL, p95_VOL, 0), RD = fmt(point_RD, p05_RD, p95_RD, 2))] }
+cat("\n(c)-(e) scenarios,", ND, "draws; starting stems per ha:\n"); print(MC[year == 0 & var == "TPH" & site_dev == FALSE, .(cfg, planted, level, TPH0 = round(point))][level == "md"])
+for (cf in names(CFG)) for (sd in c(FALSE, TRUE)) { cat("\nconfiguration:", cf, if (sd) "; with a plot-level deviation of SDImax" else "; SDImax at Eq. 2", "\n"); print(tab(cf, sd)) }
+W <- MC[year %in% c(20, 40, 100), .(cfg, planted, level, site_dev, year, var, w = p95 - p05, point)]; B0 <- W[cfg == "base", .(planted, level, site_dev, year, var, w0 = w, point0 = point)]; W <- merge(W[cfg != "base"], B0, by = c("planted", "level", "site_dev", "year", "var"))
+cat("\nband width relative to the base configuration (ratio of 90% band widths, mean over the three BYI levels), no site deviation:\n"); print(dcast(W[site_dev == FALSE & cfg %in% c("height_drawn", "recalibrated", "recal_height"), .(ratio = round(mean(w / w0), 2)), by = .(cfg, planted, year, var)], cfg + planted + year ~ var, value.var = "ratio"))
+cat("\nwith site deviation:\n"); print(dcast(W[site_dev == TRUE & cfg %in% c("height_drawn", "recalibrated", "recal_height"), .(ratio = round(mean(w / w0), 2)), by = .(cfg, planted, year, var)], cfg + planted + year ~ var, value.var = "ratio"))
+cat("\nplanted scenarios from the scaled list, point value as a percentage change from the list of record (1,834 stems per ha):\n"); print(dcast(W[site_dev == FALSE & cfg %in% c("planted_1600", "planted_1200"), .(cfg, level, year, var, pct = round(100 * (point / point0 - 1), 1))], cfg + level + year ~ var, value.var = "pct"))
+cat("\n88 done\n")
