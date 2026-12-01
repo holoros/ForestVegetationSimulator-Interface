@@ -1,0 +1,42 @@
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+E4r, convergence 0  delta 0.44 ; largest change from the script 20 refit 0.000371 
+      b0       ls        s      xrd     lbyi       pl 
+-3.33597  0.25691 -0.02841 -2.19045  0.51596  1.31258 
+
+check: b4 of record 0.516  b5 1.313 
+(a) all plot-horizons n 182 
+         mean_obs   bias  rmse bias_pct rmse_pct
+survival    0.845 -0.023 0.124   -2.743   14.664
+qmd        14.995  0.522 2.724    3.481   18.167
+ba         14.039  0.747 6.706    5.322   47.765
+(a) planted n 155 
+         mean_obs   bias  rmse bias_pct rmse_pct
+survival    0.921 -0.024 0.112   -2.610   12.184
+qmd        14.090  0.429 2.527    3.044   17.935
+ba         12.193  1.277 5.626   10.476   46.139
+(a) natural n 27 
+         mean_obs   bias   rmse bias_pct rmse_pct
+survival    0.411 -0.018  0.177   -4.461   43.064
+qmd        20.188  1.056  3.655    5.230   18.106
+ba         24.635 -2.296 11.019   -9.321   44.729
+
+(b) relative density at the start of diameter increment intervals, 5th 25th 50th 75th 95th percentile and share above 1:
+   planted     n    5%   25%   50%   75%   95% above1
+     <int> <num> <num> <num> <num> <num> <num>  <num>
+1:       1  4022 0.033 0.208 0.531 0.846 1.273  0.149
+2:       0  1092 0.217 0.232 0.444 0.528 0.681  0.005
+
+(c) held-out RMSE of annual diameter increment (cm/yr): with ln(BYI) 1.1389  without 1.1459  change 0.62 %
+    planted = 0 : with 0.4584  without 0.4688  bias with -0.0261  without -0.0314 
+    planted = 1 : with 1.2618  without 1.2688  bias with 0.0391  without 0.1106 
+
+(d) ln(BYI) coefficient of Eq. 5 (unweighted refit, SDImax from Eq. 2 of record), with plot-cluster bootstrap 95% interval ( 300 resamples):
+  all            intervals  5114 plots  97 sources 4 BYI 10th-90th 169-358  b4  0.460  ( 0.198 to  0.613)  share positive 1.00  failed 0
+  planted_all    intervals  4022 plots  47 sources 3 BYI 10th-90th 185-353  b4  0.481  ( 0.219 to  0.681)  share positive 1.00  failed 0
+  natural_all    intervals  1092 plots  50 sources 3 BYI 10th-90th 121-358  b4  0.409  (-0.022 to  1.821)  share positive 0.97  failed 0
+  PSP_planted    intervals  3653 plots  31 sources 1 BYI 10th-90th 205-353  b4  0.821  ( 0.518 to  1.128)  share positive 1.00  failed 0
+  DOFAW_natural  intervals   963 plots   6 sources 1 BYI 10th-90th 121-358  b4  0.429  ( 0.342 to  9.558)  share positive 0.99  failed 0
+
+    full model with source indicators ( DOFAW, FIA, KMR PSP ; PSP reference): b4 0.637  b5 0.481  convergence 0 
