@@ -34,14 +34,35 @@ koa_stand <- function(dbh, ht, expf) { ba <- 0.00007854 * dbh^2 * expf; B <- sum
   list(BA = B, TPH = N, QMD = q, SDI = N * (q / 25.4)^1.605, HT = sum(ht * ba) / B, ba = ba) }
 koa_bal <- function(dbh, ba) { o <- order(-dbh); cs <- cumsum(ba[o]); d <- dbh[o]; g <- cumsum(c(TRUE, diff(d) != 0)); out <- numeric(length(dbh))
   out[o] <- ave(cs, g, FUN = max) - ave(ba[o], g, FUN = sum); out }                                                     # basal area of larger trees; ties share
+koa_check_inputs <- function(dbh, ht, expf, byi, planted, sdimax) {
+  if (!is.numeric(dbh) || !is.numeric(ht) || !is.numeric(expf) || !length(dbh) ||
+      length(ht) != length(dbh) || length(expf) != length(dbh) ||
+      any(!is.finite(dbh)) || any(dbh <= 0) || any(!is.finite(ht)) || any(ht <= 0) ||
+      any(!is.finite(expf)) || any(expf <= 0))
+    stop("dbh, ht and expf must be nonempty, equal-length, finite, positive numeric vectors")
+  if (!is.numeric(byi) || length(byi) != 1L || !is.finite(byi) || byi <= 0 || byi > 600)
+    stop("byi must be one finite value in (0, 600]; values above 600 exceed the FVS-HI carrier cap")
+  if (!is.numeric(planted) || length(planted) != 1L || is.na(planted) || !planted %in% c(0, 1))
+    stop("planted must be 0 or 1")
+  if (!is.numeric(sdimax) || length(sdimax) != 1L || !is.finite(sdimax) || sdimax <= 0)
+    stop("sdimax must be one finite positive value")
+  invisible(TRUE)
+}
 koa_step <- function(dbh, ht, expf, byi, planted, cf, sdimax = koa_sdimax(byi, planted, cf), height = c("E5", "rule")) { height <- match.arg(height)
+  koa_check_inputs(dbh, ht, expf, byi, planted, sdimax)
   s <- koa_stand(dbh, ht, expf); bal <- koa_bal(dbh, s$ba); rd <- s$SDI / sdimax; x <- (bal / max(s$BA, 1e-6)) * rd; b <- cf$e4; m <- cf$e6
   dD <- exp(b[["b0"]] + b[["ls"]] * log(dbh + 1) + b[["s"]] * dbh + b[["xrd"]] * x + b[["lbyi"]] * log(byi) + b[["pl"]] * planted)   # E4r, cm per year
   dH <- if (height == "E5") koa_dht(ht, x, byi, planted, cf) else koa_height(dbh + dD, byi, cf) - koa_height(dbh, byi, cf)   # E5, or the rule as fallback
   eta <- m[["(Intercept)"]] + m[["ld"]] * log(dbh + 1) + m[["dbh_m"]] * dbh + m[["dbh_m2"]] * dbh^2 + m[["BAL"]] * bal + m[["lrd"]] * log(max(rd, 0.001)) + m[["lbyi"]] * log(byi) + m[["planted"]] * planted
   pm <- 1 - exp(-exp(eta))                                                                                             # E6r, annual probability of death
   list(dbh = dbh + dD, ht = ht + dH, expf = expf * (1 - pm), hcb = koa_hcb(dbh, ht, bal, s$BA, cf), qmd = s$QMD) }                  # all use the start-of-year state; hcb is for the start-of-year trees
-koa_project <- function(dbh, ht, expf, byi, planted, years, cf, sdimax = koa_sdimax(byi, planted, cf), height = c("E5", "rule"), ingrowth = FALSE) { height <- match.arg(height); out <- vector("list", years + 1)
+koa_project <- function(dbh, ht, expf, byi, planted, years, cf, sdimax = koa_sdimax(byi, planted, cf), height = c("E5", "rule"), ingrowth = FALSE) { height <- match.arg(height)
+  koa_check_inputs(dbh, ht, expf, byi, planted, sdimax)
+  if (!is.numeric(years) || length(years) != 1L || !is.finite(years) || years < 0 || years != floor(years))
+    stop("years must be one nonnegative integer")
+  if (!is.logical(ingrowth) || length(ingrowth) != 1L || is.na(ingrowth) || (ingrowth && planted == 1))
+    stop("ingrowth must be TRUE or FALSE; TRUE is only supported for natural stands")
+  out <- vector("list", years + 1)
   for (y in 0:years) { s <- koa_stand(dbh, ht, expf); out[[y + 1]] <- data.frame(year = y, BA = s$BA, TPH = s$TPH, QMD = s$QMD, SDI = s$SDI, RD = s$SDI / sdimax, HT = s$HT)
     if (y < years) { z <- koa_step(dbh, ht, expf, byi, planted, cf, sdimax, height); dbh <- z$dbh; ht <- z$ht; expf <- z$expf
       if (ingrowth) { ni <- koa_ingrowth(z$qmd, cf); if (is.finite(ni) && ni > 0) { dbh <- c(dbh, 12.7); ht <- c(ht, koa_height(12.7, byi, cf)); expf <- c(expf, ni) } } } }
