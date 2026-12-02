@@ -2,7 +2,7 @@
 
 ## Status
 
-Version 1.15.1 is the equation system of record. The latest published package checked on 2 December 2026 is Zenodo 1.15.4, [10.5281/zenodo.24717223](https://doi.org/10.5281/zenodo.24717223); the concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). The coefficients are unchanged from 1.15.1. FVS-HI carries them in `fvsOL/inst/extdata/HiGy.R` version 0.5.2, except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v149 with supplement v140, prepared for the reserved 1.15.5 version DOI.
+Version 1.15.1 is the equation system of record. Zenodo package 1.15.5 has version DOI [10.5281/zenodo.24745400](https://doi.org/10.5281/zenodo.24745400); the concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). The coefficients are unchanged from 1.15.1. FVS-HI carries them in `fvsOL/inst/extdata/HiGy.R` version 0.5.2, except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v149 with supplement v140.
 
 Two files are the model: `koa_rdbyi_equations.csv`, which holds every coefficient with its plot-cluster bootstrap interval, and `koa_step_rdbyi.R`, a base-R reference implementation that reads the CSV and projects a koa tree list in annual steps. Nothing in the code is hard-coded except unit constants and three numerical guards.
 
