@@ -2,11 +2,13 @@
 
 ## Status
 
-Version 1.15.1 is the equation system of record. Zenodo package 1.15.5 has version DOI [10.5281/zenodo.24745400](https://doi.org/10.5281/zenodo.24745400); the concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). The coefficients are unchanged from 1.15.1. FVS-HI carries them in `fvsOL/inst/extdata/HiGy.R` version 0.5.2, except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v149 with supplement v140.
+Version 1.15.1 is the equation system of record. Zenodo package 1.15.6 has version DOI [10.5281/zenodo.24745918](https://doi.org/10.5281/zenodo.24745918); the concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). The coefficients are unchanged from 1.15.1. FVS-HI carries them in `fvsOL/inst/extdata/HiGy.R` version 0.5.2, except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v149 with supplement v140, which cites the preceding 1.15.5 package containing the same scientific material.
 
 Two files are the model: `koa_rdbyi_equations.csv`, which holds every coefficient with its plot-cluster bootstrap interval, and `koa_step_rdbyi.R`, a base-R reference implementation that reads the CSV and projects a koa tree list in annual steps. Nothing in the code is hard-coded except unit constants and three numerical guards.
 
 This README describes 1.15.1 only. `CHANGELOG.md` lists every version from 1.12.2 with its reasons, and `HISTORY.md` keeps the full README as it stood at 1.15.1 before this rewrite, including the 1.13.0 to 1.14.1 sections, the 1.13.0 domain of use and the preregistered SDImax criteria. `METHODS_SUMMARY.md` describes 1.13.0 and is retained for provenance.
+
+The current graphical abstract is `out/figs_v142/graphical_abstract_current.png`, built from the released aggregate scenario and spatial-validation tables by `scripts/92_graphical_abstract.py`. It shows model intervals for illustrative planted-stand projections and the weak blocked transfer of mapped BYI. No plot coordinates enter that figure.
 
 What changed in 1.15.1: the Biomass Yield Index (BYI) was recomputed with out-of-bag predictions at the 36 US Forest Service FIA plots (69 growth subplots) that had trained the BYI forests, 474 duplicate rows were removed from the frame of the BYI biomass equation, and every BYI-dependent equation was refit with its form unchanged. Natural-stand BYI levels (10th, 50th and 90th percentiles of plots) are now 170, 317 and 400 Mg ha⁻¹ and planted levels 116, 159 and 308 Mg ha⁻¹. BYI is an index of site productivity expressed in Mg ha-1.
 
