@@ -2,7 +2,7 @@
 
 ## Status
 
-Version 1.15.1 is the system of record. Its equations are published on Zenodo in version 1.15.2, [10.5281/zenodo.24442327](https://doi.org/10.5281/zenodo.24442327), a documentation and provenance release that carries this folder with the 1.15.1 equations unchanged (version 1.15.1 is [10.5281/zenodo.24432587](https://doi.org/10.5281/zenodo.24432587)), and the concept DOI for all versions is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). It is carried in FVS-HI by `fvsOL/inst/extdata/HiGy.R` version 0.5.2, whose parameters match `koa_rdbyi_equations.csv` to full precision for every equation except the optional ingrowth scenario, which HiGy.R does not implement, and in manuscript v142 and supplement v134.
+Version 1.15.1 is the equation system of record. The latest published package checked on 2 December 2026 is Zenodo 1.15.4, [10.5281/zenodo.24717223](https://doi.org/10.5281/zenodo.24717223); the concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). The coefficients are unchanged from 1.15.1. FVS-HI carries them in `fvsOL/inst/extdata/HiGy.R` version 0.5.2, except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v148 with supplement v139; these documents postdate the published 1.15.4 package.
 
 Two files are the model: `koa_rdbyi_equations.csv`, which holds every coefficient with its plot-cluster bootstrap interval, and `koa_step_rdbyi.R`, a base-R reference implementation that reads the CSV and projects a koa tree list in annual steps. Nothing in the code is hard-coded except unit constants and three numerical guards.
 
@@ -21,6 +21,8 @@ The record is short. Seven plots have a benchmark horizon of 10 years or more, t
 Maximum SDI varies weakly with site. The BYI coefficient of S1 is 0.217 with a 95% interval of −0.015 to 0.447, a single SDImax of 742 gives the same benchmark error within its interval, and planted SDImax is 0.56 of natural, which the data cannot separate from the youth and wide spacing of the planted plots. A user with a local density record should supply `sdimax` directly.
 
 Not modeled: thinning (the mortality equation describes death without removals), mixed stands, volume and carbon. Where volume appears in outputs it is 0.40 × basal area × basal-area-weighted height, a stated assumption. Crown base is an output only. Ingrowth is an optional scenario assumption for natural stands, fitted to 10 recruits on 5 of 48 subplots, and is not meant for planted stands. The model is not validated for site-by-site screening from mapped BYI.
+
+The reference accepts BYI in (0, 600] Mg ha⁻¹. FVS-HI caps BYI at 600; the reference rejects a larger input so that an out-of-range projection cannot silently disagree with FVS-HI. This is an implementation boundary, not a validation claim: the observed site range is narrower. Tree lists require positive finite DBH, height, and expansion factors. Fill missing heights with E2 before projection. Run `Rscript tests/reference_inputs.R` from this folder to check the published example and these input boundaries.
 
 ## Quick start
 
@@ -240,7 +242,7 @@ Twenty-seven of the 32 installations of the plantation permanent sample plot (PS
 
 Script 80 recomputes BYI out of bag. It needs US Forest Service FIA true plot coordinates, so it runs only on the restricted server, and its plot-level output is not distributed; `out/v142/byi_oob_80_summary.csv` summarizes it. Script 81 writes the new BYI into the model frames. Every BYI-dependent script was then rerun in this order: 20, 21, 22t, 23t, 28a, 28b, 27, 29, 29b, 44, 45, 50, 51, 52, 58, 64, 64b, 57b, 33, 33b, 42, 35, 46, 15, 25, 67, 68, 69, 70, 71, 72, 74 and 73, followed by the new scripts 82, 83a, 83b, 83c and 84. Script 67 writes `koa_rdbyi_equations.csv`.
 
-The scripts read the model frames, which are not on GitHub. They are in the Zenodo record (`koa_frames.sqlite`, and the inputs listed in `HISTORY.md`, Table 7), and `site_byi_142.csv` in the record gives each plot's 1.15.1 BYI without coordinates. The scripts print no plot or installation identifier to the logs.
+The scripts read model frames that are not on GitHub. The Zenodo record contains `koa_frames.sqlite` and `site_byi_142.csv`, but the deposited SQLite is an earlier set of tables, not the exact `frames/frames.rds` consumed by the final fit scripts. Several scripts also use absolute firebreather paths and external intermediate files. Thus the public two-file reference reproduces point projections, while the coefficient fits cannot be rerun directly from the public package. Script 80 requires restricted US Forest Service FIA true plot coordinates and cannot be distributed with those inputs. See `PUBLIC_REPRODUCIBILITY.md` for the precise boundary and current source map.
 
 ## File manifest
 
