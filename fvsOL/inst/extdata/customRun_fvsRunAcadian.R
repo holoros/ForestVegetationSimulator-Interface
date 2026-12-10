@@ -502,6 +502,13 @@ cat ("in uiAcadian uiAcadianVolume=",
               fvsRun$uiCustomRunOps$uiAcadianSBW.YR   = "2020"
   if (is.null(fvsRun$uiCustomRunOps$uiAcadianSBW.DUR))
               fvsRun$uiCustomRunOps$uiAcadianSBW.DUR  = "10"
+  # FVS-ACD 14.3 and 14.4 switches and per-stand inputs
+  for (nm in c("uiAcadianTreeMort143", "uiAcadianTreeMortCut", "uiAcadianDG143", "uiAcadianDHT143"))
+    if (is.null(fvsRun$uiCustomRunOps[[nm]])) fvsRun$uiCustomRunOps[[nm]] = "No"
+  for (nm in c("uiAcadianMortHarvestV144", "uiAcadianMortHwclassV144", "uiAcadianMortBeechV144"))
+    if (is.null(fvsRun$uiCustomRunOps[[nm]])) fvsRun$uiCustomRunOps[[nm]] = "Yes"
+  for (nm in c("uiAcadianSDIMAX", "uiAcadianECO", "uiAcadianJURIS"))
+    if (is.null(fvsRun$uiCustomRunOps[[nm]])) fvsRun$uiCustomRunOps[[nm]] = ""
   list(
     myRadioGroup("uiAcadianIngrowth", "Simulate ingrowth:",
       c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianIngrowth),
@@ -522,6 +529,26 @@ cat ("in uiAcadian uiAcadianVolume=",
     myInlineTextInput("uiAcadianSBW.YR","Defoliation start year:",
                fvsRun$uiCustomRunOps$uiAcadianSBW.YR),
     myInlineTextInput("uiAcadianSBW.DUR","Defoliation duration (years):",
-               fvsRun$uiCustomRunOps$uiAcadianSBW.DUR)
+               fvsRun$uiCustomRunOps$uiAcadianSBW.DUR),
+    myRadioGroup("uiAcadianTreeMort143", "14.3 tree mortality hazard:",
+      c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianTreeMort143),
+    myRadioGroup("uiAcadianTreeMortCut", "14.3 years since cut term:",
+      c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianTreeMortCut),
+    myRadioGroup("uiAcadianDG143", "14.3 diameter increment:",
+      c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianDG143),
+    myRadioGroup("uiAcadianDHT143", "14.3 height increment:",
+      c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianDHT143),
+    myRadioGroup("uiAcadianMortHarvestV144", "14.4 post-harvest mortality multiplier:",
+      c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianMortHarvestV144),
+    myRadioGroup("uiAcadianMortHwclassV144", "14.4 hardwood form and risk mortality multiplier:",
+      c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianMortHwclassV144),
+    myRadioGroup("uiAcadianMortBeechV144", "14.4 beech mortality multiplier:",
+      c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianMortBeechV144),
+    myInlineTextInput("uiAcadianSDIMAX","Stand maximum SDI (trees per ha; blank = default):",
+               fvsRun$uiCustomRunOps$uiAcadianSDIMAX),
+    myInlineTextInput("uiAcadianECO","CEC Level 3 ecoregion code (blank = none):",
+               fvsRun$uiCustomRunOps$uiAcadianECO),
+    myInlineTextInput("uiAcadianJURIS","Jurisdiction (ME, NB, NS, PE, QC, or a state code; blank = ME):",
+               fvsRun$uiCustomRunOps$uiAcadianJURIS)
   )
 }

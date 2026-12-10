@@ -1,6 +1,6 @@
 # $Id: AcadianGY.R 3968 2022-04-28 10:36:05Z nickcrookston $
 ################################################################################
-# v12.5.1.r 
+# v14.4.r 
 #
 # Acadian Variant of the Forest Vegetation Simulator (FVS-ACD)                                                                                            #
 # Developed by Aaron Weiskittel, University of Maine, School of Forest Resources
@@ -13,11 +13,19 @@
 library(dplyr) # needed arrange, mutate, left_join, tibble, select, group_by, summarise, ungroup, case_when, all_of
 library(purrr) # needed for pmap_*
 
-AcadianVersionTag = "AcadianV12.5.1"
+AcadianVersionTag = "AcadianV14.4"
 
 ##############################
 #### major update summary ####
 ####
+
+# 14.4
+  # added mortality hazard multipliers on the 14.3 tree hazard: post-harvest, hardwood form and risk class, beech by DBH (ops switches, default TRUE, act only with use.treemort.v143)
+  # added interface fields for the 14.3 and 14.4 switches and per-stand inputs to uiAcadian()
+
+# 14.3
+  # added annual tree mortality hazard, diameter increment and height increment refits behind ops switches (default FALSE)
+  # calc_sdi_max() takes an optional stand maximum SDI; per-stand SDImax, ecoregion and jurisdiction read from runOps
 
 # 12.5.1
   # added code to prevent NA summary values
