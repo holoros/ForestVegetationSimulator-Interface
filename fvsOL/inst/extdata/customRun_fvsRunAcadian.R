@@ -59,7 +59,10 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
                    treemort.v143.lref = as.numeric(ro(runOps$uiAcadianTreeMortLref, log(5))),
                    use.treemort.v143.cut = ro(runOps$uiAcadianTreeMortCut, FALSE),
                    use.dg.v143 = ro(runOps$uiAcadianDG143, FALSE),
-                   use.dht.v143 = ro(runOps$uiAcadianDHT143, FALSE))
+                   use.dht.v143 = ro(runOps$uiAcadianDHT143, FALSE),
+                   use.mort.harvest.v144 = ro(runOps$uiAcadianMortHarvestV144, TRUE),
+                   use.mort.hwclass.v144 = ro(runOps$uiAcadianMortHwclassV144, TRUE),
+                   use.mort.beech.v144 = ro(runOps$uiAcadianMortBeechV144, TRUE))
   
     }else{
     # make ops will use all defaults
@@ -258,7 +261,8 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
      
      
     #set/reset THINMOD based on pre and post event monitor variables
-    if (ops$use.thin.mod == TRUE || isTRUE(ops$use.treemort.v143.cut))   # thin.year also feeds the 14.3 cut term
+    if (ops$use.thin.mod == TRUE || isTRUE(ops$use.treemort.v143.cut) ||
+        (isTRUE(ops$use.treemort.v143) && isTRUE(ops$use.mort.harvest.v144)))   # thin.year also feeds the 14.3 cut term and the 14.4 post-harvest multiplier
     {
       thinning = fvsGetEventMonitorVariables(c("bba","aba","badbh","aadbh","rtpa"))
       if (thinning["rtpa"] > 0) {
