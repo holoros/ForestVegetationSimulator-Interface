@@ -1,0 +1,22 @@
+fold RNG kind: L'Ecuyer-CMRG 
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+common: mortality frame rows 6722 deaths 845 ; refit against the fit of record, largest difference 4.45e-06 
+heights measured (basal-area share), median: 1  mean: 0.989 
+stand-level Chave vs tree-level Chave on observed lists: median ratio 1.0051  range 1.0005 to 1.0301 
+       var  origin     n  slope     lo    hi    rmse bias_pct rmse_pct obs_mean proj_mean
+    <char>  <char> <num>  <num>  <num> <num>   <num>    <num>    <num>    <num>     <num>
+ 1:   surv Natural    12  0.965  0.630 1.476   0.238   -3.046   58.260    0.409     0.397
+ 2:   surv Planted    41  0.778 -1.592 0.939   0.177    8.032   20.403    0.866     0.936
+ 3:    sdi Natural    12  0.124 -0.749 0.938 351.306   23.508   63.104  556.706   687.576
+ 4:    sdi Planted    41  1.111  0.870 1.338  97.854   -5.387   29.784  328.545   310.848
+ 5:     ba Natural    12  0.068 -0.600 0.864  17.640   28.529   66.586   26.492    34.050
+ 6:     ba Planted    41  1.160  0.862 1.447   5.589   -7.827   39.344   14.205    13.093
+ 7:     ht Natural    12  0.466 -0.868 1.106   4.386   -1.754   26.111   16.798    16.504
+ 8:     ht Planted    41  0.711  0.522 0.871   2.267   -6.237   21.059   10.766    10.095
+ 9:    vol Natural    12 -0.060 -0.790 0.711 157.622   24.574   85.878  183.542   228.645
+10:    vol Planted    41  1.170  0.814 1.495  34.254  -10.293   50.637   67.646    60.683
+11:    agb Natural    12 -0.052 -0.752 0.760 147.898   24.196   84.164  175.726   218.245
+12:    agb Planted    41  1.166  0.797 1.483  32.309   -9.985   48.994   65.945    59.360
+Fig4 vol agb done rho 0.55 

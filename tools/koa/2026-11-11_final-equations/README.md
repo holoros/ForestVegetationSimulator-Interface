@@ -2,7 +2,7 @@
 
 ## Status
 
-Version 1.15.1 is the equation system of record. Zenodo package 1.15.6 has version DOI [10.5281/zenodo.24745918](https://doi.org/10.5281/zenodo.24745918); the concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). The coefficients are unchanged from 1.15.1. FVS-HI carries them in `fvsOL/inst/extdata/HiGy.R` version 0.5.2, except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v149 with supplement v140, which cites the preceding 1.15.5 package containing the same scientific material.
+Version 1.15.1 is the equation system of record. Zenodo package 1.15.6 has version DOI [10.5281/zenodo.24745918](https://doi.org/10.5281/zenodo.24745918); the concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). The coefficients are unchanged from 1.15.1. FVS-HI carries them in `fvsOL/inst/extdata/HiGy.R` version 0.5.2, except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v152 with supplement v143 (December 12, 2026), which cite package 1.15.6; supplement v143 renumbered its tables and figures (see Supplement numbering below). The manuscript's data statement points to this folder on the `ClaudeDevelopment` branch.
 
 Two files are the model: `koa_rdbyi_equations.csv`, which holds every coefficient with its plot-cluster bootstrap interval, and `koa_step_rdbyi.R`, a base-R reference implementation that reads the CSV and projects a koa tree list in annual steps. Nothing in the code is hard-coded except unit constants and three numerical guards.
 
@@ -10,19 +10,19 @@ This README describes 1.15.1 only. `CHANGELOG.md` lists every version from 1.12.
 
 The current graphical abstract is `out/figs_v142/graphical_abstract_current.png`, built from the released aggregate scenario and spatial-validation tables by `scripts/92_graphical_abstract.py`. It shows model intervals for illustrative planted-stand projections and the weak blocked transfer of mapped BYI. No plot coordinates enter that figure.
 
-What changed in 1.15.1: the Biomass Yield Index (BYI) was recomputed with out-of-bag predictions at the 36 US Forest Service FIA plots (69 growth subplots) that had trained the BYI forests, 474 duplicate rows were removed from the frame of the BYI biomass equation, and every BYI-dependent equation was refit with its form unchanged. Natural-stand BYI levels (10th, 50th and 90th percentiles of plots) are now 170, 317 and 400 Mg ha⁻¹ and planted levels 116, 159 and 308 Mg ha⁻¹. BYI is an index of site productivity expressed in Mg ha-1.
+What changed in 1.15.1: the Biomass Yield Index (BYI) was recomputed with out-of-bag predictions at the 36 US Forest Service FIA plots (69 growth subplots) that had trained the BYI forests, 474 duplicate rows were removed from the frame of the BYI biomass equation, and every BYI-dependent equation was refit with its form unchanged. Natural origin BYI levels (10th, 50th and 90th percentiles of plots) are now 170, 317 and 400 Mg ha⁻¹ and planted levels 116, 159 and 308 Mg ha⁻¹. BYI is an index of site productivity expressed in Mg ha-1.
 
 ## Domain of use
 
-The system projects pure koa stands described by a live tree list, a BYI and an origin (planted or natural). Read every projection with these limits.
+The system projects pure koa stands described by a live tree list, a BYI and an origin (planted or natural origin). Read every projection with these limits.
 
-Planted stands are the supported case. On the 41 planted benchmark plots the projected QMD passes both equivalence tests, and survival and basal area pass the intercept test and fail the slope test. Natural stands are indicative only: on the 12 natural plots basal area and survival fail both tests, and held out by installation the 90% bands covered 8 of 12 natural plots for basal area and QMD and 4 of 12 for survival.
+Planted stands are the supported case. On the 41 planted benchmark plots the projected QMD passes both equivalence tests, and survival and basal area pass the intercept test and fail the slope test. Natural origin stands are indicative only: on the 12 natural origin plots basal area and survival fail both tests, and held out by installation the 90% bands covered 8 of 12 natural origin plots for basal area and QMD and 4 of 12 for survival.
 
-The record is short. Seven plots have a benchmark horizon of 10 years or more, the longest planted record is 52 years and the longest natural record is 33 years. Projections to 40, 100 or 200 years rest on the form of the equations and on SDImax, and the bands widen accordingly.
+The record is short. Seven plots have a benchmark horizon of 10 years or more, the longest planted record is 52 years and the longest natural origin record is 33 years. Projections to 40, 100 or 200 years rest on the form of the equations and on SDImax, and the bands widen accordingly.
 
 Maximum SDI varies weakly with site. The BYI coefficient of S1 is 0.217 with a 95% interval of −0.015 to 0.447, a single SDImax of 742 gives the same benchmark error within its interval, and planted SDImax is 0.56 of natural, which the data cannot separate from the youth and wide spacing of the planted plots. A user with a local density record should supply `sdimax` directly.
 
-Not modeled: thinning (the mortality equation describes death without removals), mixed stands, volume and carbon. Where volume appears in outputs it is 0.40 × basal area × basal-area-weighted height, a stated assumption. Crown base is an output only. Ingrowth is an optional scenario assumption for natural stands, fitted to 10 recruits on 5 of 48 subplots, and is not meant for planted stands. The model is not validated for site-by-site screening from mapped BYI.
+Not modeled: thinning (the mortality equation describes death without removals), mixed stands, volume and carbon. Where volume appears in outputs it is 0.40 × basal area × basal-area-weighted height, a stated assumption; where biomass appears (manuscript Fig. 4) it is the pantropical equation of Chave et al. (2014) applied to the quadratic mean tree with a koa wood specific gravity of 0.55 g cm⁻³ (scripts 93 and 94). Crown base is an output only. Ingrowth is an optional scenario assumption for natural origin stands, fitted to 10 recruits on 5 of 48 subplots, and is not meant for planted stands. The model is not validated for site-by-site screening from mapped BYI.
 
 The reference accepts BYI in (0, 600] Mg ha⁻¹. FVS-HI caps BYI at 600; the reference rejects a larger input so that an out-of-range projection cannot silently disagree with FVS-HI. This is an implementation boundary, not a validation claim: the observed site range is narrower. Tree lists require positive finite DBH, height, and expansion factors. Fill missing heights with E2 before projection. Run `Rscript tests/reference_inputs.R` from this folder to check the published example and these input boundaries.
 
@@ -38,7 +38,7 @@ cf <- koa_read_coef("koa_rdbyi_equations.csv")
 dbh     <- c(6.2, 7.5, 8.1, 9.4, 10.3, 11.8, 12.6, 14.0)   # diameter at breast height, cm
 expf    <- rep(50, length(dbh))                             # trees per hectare represented by each record
 byi     <- 156                                              # Biomass Yield Index, Mg per hectare
-planted <- 1                                                # 1 planted, 0 natural
+planted <- 1                                                # 1 planted, 0 natural origin
 ht      <- koa_height(dbh, byi, cf)                          # total height, m (E2; use measured heights where available)
 
 sdimax <- koa_sdimax(byi, planted, cf)                      # S1
@@ -61,7 +61,7 @@ print(out_local)
 
 `fvsOL/inst/extdata/HiGy.R` (version tag `HiGyV0.5.2`) carries S1, E2, E3e, E4r, E5 and E6r with the parameters of `koa_rdbyi_equations.csv`; it has no ingrowth; its changelog is `fvsOL/inst/extdata/HiGyChangeLog.md`. `customRun_fvsRunHi.R` in the same folder runs it.
 
-Every stand needs two extra columns in `FVS_StandInit`: `BYI` (Mg ha⁻¹, on the scale above) and `STDORGCD` (1 planted, 0 natural). `fvs/HiByi.kcp` queries both into Event Monitor variables. Its keywords must sit inside each stand of the keyfile, which is how FVS-Online inserts an attached kcp. An `AddFile` record that points to the kcp does not load it, and the stands then run without growth. When the Event Monitor has not yet computed BYI at stop point 1, `customRun_fvsRunHi.R` reads BYI and STDORGCD from `FVS_StandInit` directly.
+Every stand needs two extra columns in `FVS_StandInit`: `BYI` (Mg ha⁻¹, on the scale above) and `STDORGCD` (1 planted, 0 natural origin). `fvs/HiByi.kcp` queries both into Event Monitor variables. Its keywords must sit inside each stand of the keyfile, which is how FVS-Online inserts an attached kcp. An `AddFile` record that points to the kcp does not load it, and the stands then run without growth. When the Event Monitor has not yet computed BYI at stop point 1, `customRun_fvsRunHi.R` reads BYI and STDORGCD from `FVS_StandInit` directly.
 
 `fvs/build_fvs_db_142.R` builds the 1.15.1 input database (one stand per plot measurement, live koa with DBH above zero, imperial units, no coordinates). A height recorded below breast height (1.37 m) for a tree with DBH is written as missing, 77 records in 7 stands, so HiGy imputes it from E2. This is the rule the system of record applies to every starting list, and it keeps HiGy's `ht < 1.3716` rule, which gives such a tree no diameter growth, from freezing trees that the reference grows. The recorded heights stay in the inventory SQLite. Under HiGy 0.5.2 all nine Hawaii test stands then match `koa_step_rdbyi.R` to 10⁻⁶ in basal area, stems and diameter; heights of the 14 small trees of PSP_202_2 differ by up to 4.7% at year 5 and by less than 1% from year 30. All 310 first-measurement stands run 50 years.
 
@@ -73,25 +73,25 @@ Every stand needs two extra columns in `FVS_StandInit`: `BYI` (Mg ha⁻¹, on th
 |:---:|:---:|:---:|:---:|:---:|
 | `dbh` | Input | Tree | cm | Diameter at breast height (1.37 m) of each live koa record |
 | `ht` | Input | Tree | m | Total height; missing heights are not filled, so fill them with `koa_height(dbh, byi, cf)` first |
-| `expf` | Input | Tree | trees ha⁻¹ | Trees per hectare represented by each record |
+| `expf` | Input | Tree | stems ha⁻¹ | Stems per hectare represented by each record |
 | `byi` | Input | Stand | Mg ha⁻¹ | Biomass Yield Index of the site |
-| `planted` | Input | Stand | none | 1 for a planted stand, 0 for a natural stand |
+| `planted` | Input | Stand | none | 1 for a planted stand, 0 for a natural origin stand |
 | `years` | Input | Stand | yr | Number of annual steps (`koa_project()` only) |
 | `cf` | Input | None | none | Coefficient list returned by `koa_read_coef()` |
-| `sdimax` | Input, optional | Stand | trees ha⁻¹ at 25.4 cm | Maximum stand density index; default is S1 |
+| `sdimax` | Input, optional | Stand | stems ha⁻¹ at 25.4 cm | Maximum stand density index; default is S1 |
 | `height` | Input, optional | None | none | `"E5"` (default) or `"rule"` |
-| `ingrowth` | Input, optional | None | none | `FALSE` (default) or `TRUE` for the natural-stand scenario (`koa_project()` only) |
+| `ingrowth` | Input, optional | None | none | `FALSE` (default) or `TRUE` for the natural origin scenario (`koa_project()` only) |
 | `year` | Output | Stand | yr | Years from the starting list |
 | `BA` | Output | Stand | m² ha⁻¹ | Basal area of live koa |
-| `TPH` | Output | Stand | trees ha⁻¹ | Live koa stems |
+| `TPH` | Output | Stand | stems ha⁻¹ | Live koa stems |
 | `QMD` | Output | Stand | cm | Quadratic mean diameter |
-| `SDI` | Output | Stand | trees ha⁻¹ at 25.4 cm | Stand density index of live koa |
+| `SDI` | Output | Stand | stems ha⁻¹ at 25.4 cm | Stand density index of live koa |
 | `RD` | Output | Stand | none | Relative density, *SDI* / *SDI*max |
 | `HT` | Output | Stand | m | Basal-area-weighted mean height |
 
 ## Equations
 
-All annual rates are computed from the start-of-year state and applied together. Competition is from live koa only. Diameters are in cm, heights in m, basal areas in m² ha⁻¹ and stem counts in trees ha⁻¹. Symbols are defined in Table 2 and coefficients are in Table 3.
+All annual rates are computed from the start-of-year state and applied together. Competition is from live koa only. Diameters are in cm, heights in m, basal areas in m² ha⁻¹ and stem counts in stems ha⁻¹. Symbols are defined in Table 2 and coefficients are in Table 3.
 
 S1, maximum stand density index:
 
@@ -121,7 +121,7 @@ E6r, annual probability of death:
 
 *P* = 1 − exp(−exp(*c*₀ + *c*₁ ln(*DBH* + 1) + *c*₂ *DBH* + *c*₃ *DBH*² + *c*₄ *BAL* + *c*₅ ln(*RD*) + *c*₆ ln(*BYI*) + *c*₇ *planted*))
 
-IG, natural-stand ingrowth (optional scenario, trees ha⁻¹ yr⁻¹ passing 12.7 cm, entering at 12.7 cm with the height of E2):
+IG, natural origin ingrowth (optional scenario, stems ha⁻¹ yr⁻¹ passing 12.7 cm, entering at 12.7 cm with the height of E2):
 
 *I* = [1 − exp(−9 exp(*t*₀ + *t*₁ *QMD*))] *μ* × 59.5 / 9
 
@@ -138,20 +138,20 @@ Fallback height (`height = "rule"`): Δ*HT* = E2(*DBH* + Δ*DBH*) − E2(*DBH*).
 | *DBH* | cm | Diameter at breast height (1.37 m) |
 | *HT* | m | Total height; held at 0.5 m or above where it enters a logarithm or ratio |
 | *HCB* | m | Height to crown base |
-| *expf* | trees ha⁻¹ | Trees per hectare represented by a record |
+| *expf* | stems ha⁻¹ | Stems per hectare represented by a record |
 | *BYI* | Mg ha⁻¹ | Biomass Yield Index of the site |
-| *planted* | none | 1 for planted stands, 0 for natural stands |
+| *planted* | none | 1 for planted stands, 0 for natural origin stands |
 | *BA* | m² ha⁻¹ | Stand basal area; held at 10⁻⁶ or above where it is a divisor |
-| *N* | trees ha⁻¹ | Stand stem count |
+| *N* | stems ha⁻¹ | Stand stem count |
 | *QMD* | cm | Quadratic mean diameter |
 | *BAL* | m² ha⁻¹ | Basal area of trees larger than the subject tree; trees of equal diameter share one value and do not count one another |
-| *SDI* | trees ha⁻¹ at 25.4 cm | Stand density index with exponent 1.605 and reference diameter 25.4 cm |
-| *SDI*max | trees ha⁻¹ at 25.4 cm | Maximum stand density index, from S1 or supplied by the user |
+| *SDI* | stems ha⁻¹ at 25.4 cm | Stand density index with exponent 1.605 and reference diameter 25.4 cm |
+| *SDI*max | stems ha⁻¹ at 25.4 cm | Maximum stand density index, from S1 or supplied by the user |
 | *RD* | none | Relative density; held at 0.001 or above inside the logarithm of E6r |
 | *A* | m | Height asymptote shared by E2 and E5 |
 | *x* | none | Competition index (*BAL* / *BA*) *RD* |
 | *P* | yr⁻¹ | Annual probability of death; each record's *expf* is multiplied by 1 − *P* |
-| *I* | trees ha⁻¹ yr⁻¹ | Ingrowth past 12.7 cm |
+| *I* | stems ha⁻¹ yr⁻¹ | Ingrowth past 12.7 cm |
 
 ## Coefficients
 
@@ -196,7 +196,7 @@ The Monte Carlo bands also use four interval components that point projections n
 
 ## Evaluation of version 1.15.1
 
-The benchmark is 53 remeasured plots (41 planted, 12 natural) and 182 plot-horizons, each projected from its first visit with horizons stopped before any thinning. S1 is out of fold in the benchmark of record; E4r and E6r are fitted on all plots. Equivalence tests regress observed on predicted at each plot's longest horizon with a plot-cluster bootstrap and a 25% region set by convention. Every number in Table 4 is read from the log named in its row.
+The benchmark is 53 remeasured plots (41 planted, 12 natural origin) and 182 plot-horizons, each projected from its first visit with horizons stopped before any thinning. S1 is out of fold in the benchmark of record; E4r and E6r are fitted on all plots. Equivalence tests regress observed on predicted at each plot's longest horizon with a plot-cluster bootstrap and a 25% region set by convention. Every number in Table 4 is read from the log named in its row.
 
 **Table 4.** Tests of the 1.15.1 system. Survival is a proportion, QMD error is in cm and basal area error in m² ha⁻¹.
 
@@ -204,7 +204,7 @@ The benchmark is 53 remeasured plots (41 planted, 12 natural) and 182 plot-horiz
 |:---:|:---:|:---:|:---:|
 | Benchmark, all plots | QMD passes both tests; survival and basal area pass the intercept test only | RMSE 0.124, 2.72 cm, 6.71 m² ha⁻¹; basal area slope 0.81 (0.56 to 1.09) | `142/51.log` |
 | Benchmark, planted plots | QMD passes both; survival and basal area the intercept only | RMSE 0.112, 2.53 cm, 5.63 m² ha⁻¹ | `142/51.log` |
-| Benchmark, natural plots | Fails except the QMD intercept | RMSE 0.177, 3.66 cm, 11.02 m² ha⁻¹ (basal area bias −2.30) | `142/51.log` |
+| Benchmark, natural origin plots | Fails except the QMD intercept | RMSE 0.177, 3.66 cm, 11.02 m² ha⁻¹ (basal area bias −2.30) | `142/51.log` |
 | Benchmark, horizons of 10 years or more | Not tested for equivalence | 22 plot-horizons on 7 plots: 0.112, 3.46 cm, 7.82 m² ha⁻¹ | `142/51.log` |
 | Benchmark with S1, E4r and E6r refitted without each plot's installation | QMD slope no longer passes | RMSE 0.128, 3.00 cm, 7.13 m² ha⁻¹; QMD slope 0.82 (0.73 to 0.95) | `142/28a.log` |
 | Diameter increment E4r, installations held out | Passes both tests | Bias 0.025, RMSE 1.139 cm yr⁻¹, slope 0.918 (0.844 to 0.992) | `142/22t.log` |
@@ -213,13 +213,13 @@ The benchmark is 53 remeasured plots (41 planted, 12 natural) and 182 plot-horiz
 | Crown base E3e, held out (fitted in 1.14.3, unchanged) | Passes both tests | Bias −0.01 m, RMSE 2.20 m, slope 1.07 (0.97 to 1.16) | `CHANGELOG.md`, 1.14.3 |
 | Mortality E6r, tree-intervals held out | Calibrated overall | 845 deaths against 833.3 expected; AUC 0.896 (planted 0.726, natural 0.794) | `142/28a.log` |
 | Coverage of the nominal 90% band, in sample | Close for basal area, short for survival | Basal area 0.887, QMD 0.849, survival 0.736 | `142/51.log` |
-| Coverage of the nominal 90% band, equations held out by installation | Short, and short for natural plots | 0.849, 0.792, 0.679; with SDImax allowed to deviate 0.887, 0.811, 0.755; natural plots 0.667, 0.667, 0.333 | `142/83a.log`, `out/v142/coverage_heldout_83a_summary.csv` |
+| Coverage of the nominal 90% band, equations held out by installation | Short, and short for natural origin plots | 0.849, 0.792, 0.679; with SDImax allowed to deviate 0.887, 0.811, 0.755; natural origin plots 0.667, 0.667, 0.333 | `142/83a.log`, `out/v142/coverage_heldout_83a_summary.csv` |
 | Six 200-year gates (site order to 100 years, SDI limit, basal area bound, no SDI rise in years 150 to 200, Sukachev, yield against density) | All six pass | Site order of basal area holds in every scenario | `142/51.log` |
 | Single SDImax of 742 against S1 | No benchmark difference | Basal area RMSE difference +0.196 (−0.018 to 0.343), paired bootstrap of 2,000 | `142/25.log` |
 
-The full modified Bakuzis matrix (script 68, two origins, five BYI levels, four starting densities, 200 years) holds site order for height, QMD and assumed volume at every age and density. Basal area holds it except in planted runs after 168 to 198 years, when the highest BYI levels fall below lower ones. The Sukachev ratio is at most 1.003 (gate 1.02). Self-thinning slopes run from −1.54 to −2.30, with natural stands started at 4,000 stems ha⁻¹ at −2.24 to −2.30, steeper than Reineke's −1.605. Eichhorn's rule does not hold: the median coefficient of variation of volume across site at matched height is 0.14 to 0.20. Projected basal area and SDI stay below the observed 99.9th percentiles (`logs/142/68.log`). Across 42 planted starting lists (script 83b), QMD at 100 years from 2,400 stems ha⁻¹ relative to 300 ranges from 0.92 to 1.36, and 13 lists show a late basal-area inversion between the lowest and highest site levels (`out/v142/bakuzis_142_lists/bakuzis_lists_summary.csv`).
+The full modified Bakuzis matrix (script 68, two origins, five BYI levels, four starting densities, 200 years) holds site order for height, QMD and assumed volume at every age and density. Basal area holds it except in planted runs after 168 to 198 years, when the highest BYI levels fall below lower ones. The Sukachev ratio is at most 1.003 (gate 1.02). Self-thinning slopes run from −1.54 to −2.30, with natural origin stands started at 4,000 stems ha⁻¹ at −2.24 to −2.30, steeper than Reineke's −1.605. Eichhorn's rule does not hold: the median coefficient of variation of volume across site at matched height is 0.14 to 0.20. Projected basal area and SDI stay below the observed 99.9th percentiles (`logs/142/68.log`). Across 42 planted starting lists (script 83b), QMD at 100 years from 2,400 stems ha⁻¹ relative to 300 ranges from 0.92 to 1.36, and 13 lists show a late basal-area inversion between the lowest and highest site levels (`out/v142/bakuzis_142_lists/bakuzis_lists_summary.csv`).
 
-With SDI held at the median plot value and *BAL* / *BA* at 0.5, diameter growth on the 90th-percentile BYI site is 1.62 times that on the 10th in natural stands and 1.86 times in planted stands (`out/v142/growth_ratio_fixed_sdi_83c.csv`, `logs/142/83c.log`).
+With SDI held at the median plot value and *BAL* / *BA* at 0.5, diameter growth on the 90th-percentile BYI site is 1.62 times that on the 10th in natural origin stands and 1.86 times in planted stands (`out/v142/growth_ratio_fixed_sdi_83c.csv`, `logs/142/83c.log`).
 
 **Table 5.** Alternatives tested under 1.15.1 and not adopted. Each rule was written before its fit unless stated.
 
@@ -231,8 +231,8 @@ With SDI held at the median plot value and *BAL* / *BA* at 0.5, diameter growth 
 | Extra stand-density terms in E4r (PREREG section 10) | E4r itself is eligible and has the fewest coefficients, so it stays | Largest QMD rise in the density series 0.9% | `142/69.log` |
 | Anchored height form A2 | Picked by the interval-width rule of script 45; J1 kept by the authors' choice and reported | J1 asymptote at median natural BYI 21.98 m (20.95 to 23.16) | `142/45.log`, `142/67.log` |
 | Height forms A1 and B2 in the scenarios | Sensitivity only | 2.7 to 7.8 m taller than J1 at 100 years; assumed volume 14 to 36% larger | `142/83c.log` |
-| Relative density capped at 1.0 | Sensitivity only, not deployed | Reported in supplement v134 | `142/58.log` |
-| Stand-level mortality forms | None preferred to E6r | Reported in supplement v134 | `142/35.log` |
+| Relative density capped at 1.0 | Sensitivity only, not deployed | Supplement v143, Section S6 | `142/58.log` |
+| Stand-level mortality forms | None preferred to E6r | Supplement v143, Table S12 | `142/35.log` |
 
 ## The thinning correction
 
@@ -245,6 +245,10 @@ Twenty-seven of the 32 installations of the plantation permanent sample plot (PS
 Script 80 recomputes BYI out of bag. Its sourced index script forms spatial CV blocks from public, approximate FIA coordinates; the combined input frame and plot-level output are not distributed, while `out/v142/byi_oob_80_summary.csv` summarizes the result. Script 81 writes the new BYI into the model frames. Every BYI-dependent script was then rerun in this order: 20, 21, 22t, 23t, 28a, 28b, 27, 29, 29b, 44, 45, 50, 51, 52, 58, 64, 64b, 57b, 33, 33b, 42, 35, 46, 15, 25, 67, 68, 69, 70, 71, 72, 74 and 73, followed by the new scripts 82, 83a, 83b, 83c and 84. Script 67 writes `koa_rdbyi_equations.csv`.
 
 The scripts read model frames that are not on GitHub. The Zenodo record contains `koa_frames.sqlite` and `site_byi_142.csv`, but the deposited SQLite is an earlier set of tables, not the exact `frames/frames.rds` consumed by the final fit scripts. Several scripts also use absolute firebreather paths and external intermediate files. Thus the public two-file reference reproduces point projections, while the coefficient fits cannot be rerun directly from the public package. Script 80 uses public, approximate FIA coordinates; its combined predictor frame is not deposited. See `PUBLIC_REPRODUCIBILITY.md` for the precise boundary and current source map.
+
+## Supplement numbering
+
+Supplement v143 (manuscript v152) numbers its tables and figures in the order they are first cited. Earlier supplements, the Zenodo packages to 1.15.6, `CHANGELOG.md` and `notes/` use the old numbers. Old to new: Tables S6 to S7, S7 to S6, S9 to S13, S10 to S14, S11 to S15, S12 to S16, S13 to S19, S14 to S11, S15 to S10, S16 to S9, S18 to S12, S19 to S20, S20 to S21 and S21 to S18 (S1 to S5, S8 and S17 keep their numbers); Figs. S1 to S2 and S2 to S1 (S3 keeps its number).
 
 ## File manifest
 
@@ -260,21 +264,23 @@ The scripts read model frames that are not on GitHub. The Zenodo record contains
 | `koa_rdbyi_equations.csv` | Coefficients with plot-cluster bootstrap standard errors and 95% intervals |
 | `fvs/HiByi.kcp`, `fvs/build_fvs_db_142.R`, `fvs/patch_higy_142.py` | FVS-HI keyword component, input database builder and the HiGy 0.5.2 parameter patch |
 | `scripts/`, `logs/142/` | Scripts and their 1.15.1 logs |
-| `out/v142/scenarios_long_j1.csv` | Point projections and 90% Monte Carlo bands for six scenarios to 100 years (Table 4 of manuscript v142) |
-| `out/v142/ingrowth_bracket_j1.csv` | Natural scenarios with no ingrowth, the QMD form and a constant rate |
+| `out/v142/scenarios_long_j1.csv` | Point projections and 90% Monte Carlo bands for six scenarios to 100 years (manuscript Table 4) |
+| `out/v142/ingrowth_bracket_j1.csv` | Natural origin scenarios with no ingrowth, the QMD form and a constant rate |
 | `out/v142/benchmark_j1.csv` | Observed and projected survival, QMD and basal area for each plot-horizon |
 | `out/v142/coverage_j1.csv`, `out/v142/coverage_heldout_83a*.csv` | Band coverage in sample and with equations held out |
 | `out/v142/workbook_*_72.csv` | 200-year grid and fitted curves behind the Forest Solutions yield workbook |
 | `out/v142/`, `out/bakuzis_142/`, `out/figs_v142/` | Other 1.15.1 outputs, the Bakuzis matrix runs and the 1.15.1 figures |
-| `Fig3_equations.png`, `Fig4_benchmark.png`, `Fig5_projections.png` | Manuscript v142 figures 3 to 5 |
+| `scripts/91_fig4_primary_v150.R` to `scripts/94_fig4_grid_v151.R`, `logs/142/91_fig4_primary.log` to `logs/142/94_fig4_grid.log` | Benchmark figure of the manuscript (Fig. 4): primary benchmark, SDI, volume and biomass, and the 4 × 4 grid by origin |
+| `Fig3_equations.png`, `Fig5_projections.png` | Manuscript figures 3 and 5 as built for v142 |
+| `Fig4_benchmark.png` | Manuscript Fig. 4 as in v151 and v152: SDI, height, volume and biomass, observed against projected and error by horizon, natural origin and planted |
 
 `out/scenarios_long_rdbyi.csv`, `out/benchmark_rdbyi.csv`, `out/coverage_rdbyi.csv` and `workbook/*_rdbyi.csv` are the 1.13.0 outputs of November 11, 2026, kept because earlier deposits refer to them; do not use them for 1.15.1. `METHODS_SUMMARY.md` and `notes/` are provenance for earlier versions.
 
 ## How to cite
 
-Weiskittel, A.R., Sprecher, I., Gottesman, A., Rice, B., 2026. Acacia koa individual-tree growth and yield data and prediction functions (Hawaii, 1949–2025). Version 1.15.2. Zenodo. https://doi.org/10.5281/zenodo.24442327
+Weiskittel, A.R., Sprecher, I., Gottesman, A., Rice, B., 2026. Acacia koa individual-tree growth and yield data and prediction functions (Hawaii, 1949–2025). Version 1.15.6. Zenodo. https://doi.org/10.5281/zenodo.24745918
 
-Version 1.15.2 carries the 1.15.1 equations with updated documentation. The previous versions are 1.15.1 (https://doi.org/10.5281/zenodo.24432587) and 1.15.0 (https://doi.org/10.5281/zenodo.24425094). The concept DOI for all versions is 10.5281/zenodo.21081014.
+Versions 1.15.2 to 1.15.6 carry the 1.15.1 equations with updated documentation, supplements and figures. Earlier versions include 1.15.1 (https://doi.org/10.5281/zenodo.24432587) and 1.15.0 (https://doi.org/10.5281/zenodo.24425094). The concept DOI for all versions is 10.5281/zenodo.21081014.
 
 ## Licence and contact
 
