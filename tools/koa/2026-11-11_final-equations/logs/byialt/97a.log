@@ -1,0 +1,21 @@
+species groups: koa other s513 s6514 s6547 s6548 s7565 s7783 s8355 s8563 
+HDI FIA: trees 19265 plots 339 ; b -6.028 ; plot SD 0.377 residual SD 0.310 ; HDI median 13.6 m (10th 8.6, 90th 18.6)
+BGI FIA: trees 4864 plots 163 ; negative increments 365 ; plot SD 0.354 residual SD 0.785 ; coefficients sgother -0.7734; sgs513 -0.3337; sgs6514 -0.6721; sgs6547 -1.1713; sgs6548 -0.9489; sgs7565 -0.8749; sgs7783 -0.6896; sgs8355 -0.7854; sgs8563 -0.4734; log(pD + 1) 0.2202; pD 0.0028; BA0 2e-04; BAL0 0
+DHGI FIA: plots 151 ; median H100 2010 11.5 m ; median dH100 0.05 m/yr (38.4% <= 0) ; slope on ln H100 0.334 ; R2 0.035
+HDI measured (koa frame, first measurement): trees 2162 plots 310 ; b -3.452 planted -0.782 ; plot SD 0.392 ; median 11.8 m
+hdi_map: Kona training plots 235 OOB R2 0.280 ; statewide 234 OOB R2 0.223 ; growth plots Kona 93 statewide 1 missing 9 ; Spearman with BYI at growth plots 0.48
+bgi_map: Kona training plots 163 OOB R2 -0.057 ; statewide 162 OOB R2 -0.170 ; growth plots Kona 93 statewide 1 missing 9 ; Spearman with BYI at growth plots 0.07
+dhgi_map: Kona training plots 151 OOB R2 -0.146 ; statewide 150 OOB R2 -0.190 ; growth plots Kona 92 statewide 2 missing 9 ; Spearman with BYI at growth plots -0.32
+hdi_m: growth plots with a value 94 of 103 ; Spearman with BYI 0.34, with hdi_map 0.16
+map skill, 20 km blocked CV, forest only, 10 repetitions:
+      index forest     n          r2         rho     rmse     r2_min
+     <char> <char> <int>       <num>       <num>    <num>      <num>
+1:  hdi_map   Kona   235  0.24658622  0.50204805 3.660125  0.1975686
+2:  bgi_map   Kona   163 -0.08303649  0.13512644 0.362668 -0.1344761
+3: dhgi_map   Kona   151 -0.21751425 -0.06493592 2.274774 -0.3133917
+        r2_max
+         <num>
+1:  0.29016674
+2: -0.03590545
+3: -0.12869356
+DONE

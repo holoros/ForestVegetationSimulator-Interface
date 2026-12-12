@@ -1,0 +1,80 @@
+16:41:43 route 1 shape k 0.0266 p 2.065; rows 1838 plots 339 
+16:41:43 GATE G2: C0r vs archived plot index n 339 Pearson r 0.9686 Spearman 0.9349 median ratio 0.902 -> FAIL 
+16:41:44 G2 below original gate after deduplication; proceeding with final C2 
+16:41:44 plot visits 564: no live tally 0, RD < 0.01 7 (floored to 0.01); Eq. 1 rows floored 7 of 1838; RD_ref (median plot RD, 339 plots) 0.4277 
+16:41:48 C1: gamma 0.6967 logLik -7921.89 (C0r -8137.96; LR 432.14); A fixed 308.4 (C0r 407.0); gamma at bound: FALSE 
+16:41:49 C2: ln C0r ~ ln RDplot slope 0.2075 (SE 0.0147) R2 0.372, n 339 
+   n_plots                        value     rho_SDI     rho_RD rho_C0arch
+     <int>                       <char>       <num>      <num>      <num>
+1:     339 C0 (archived Schmoldt index)  0.53305662  0.5359927  1.0000000
+2:     339                          C0r  0.71813158  0.7114819  0.9348958
+3:     339                           C1 -0.08632123 -0.1108049  0.5262135
+4:     339                           C2  0.14400014  0.1322662  0.8205862
+16:42:07 Kona predictors: PTYPE,rain,aws050wta,WHC50,temp,GEO_YR,Kona30mDEM,aws025wta,WHC25,KonaSKF | statewide: rain,temp,aws025wta,aws050wta,aws0100wta,aws0150wta,WHC100,WHC150,WHC25,WHC50,AWS100 
+Warning message:
+In logLik.reStruct(object, conLin) :
+  Singular precision matrix in level -1, block 1
+KonaTWI missing filled: 0
+KonaLSfac missing filled: 0
+KonaConvInx missing filled: 0
+KonaSlope missing filled: 1
+KonaSPI missing filled: 5
+KonaTVF missing filled: 0
+KonaTPI missing filled: 0
+KonaSWI missing filled: 0
+KonaSKF missing filled: 0
+KonaLandFrm missing filled: 0
+KonaMBI missing filled: 0
+KonaAng missing filled: 0
+KonaNrmHt missing filled: 0
+KonaMidSlpPos missing filled: 0
+KonaSlpLen missing filled: 0
+KonaTRI missing filled: 0
+KonaWEI missing filled: 0
+Kona30mDEM missing filled: 0
+slopegradd missing filled: 0
+slopegradw missing filled: 0
+KonaTWI missing filled: 0
+KonaLSfac missing filled: 0
+KonaConvInx missing filled: 0
+KonaSlope missing filled: 1
+KonaSPI missing filled: 5
+KonaTVF missing filled: 0
+KonaTPI missing filled: 0
+KonaSWI missing filled: 0
+KonaSKF missing filled: 0
+KonaLandFrm missing filled: 0
+KonaMBI missing filled: 0
+KonaAng missing filled: 0
+KonaNrmHt missing filled: 0
+KonaMidSlpPos missing filled: 0
+KonaSlpLen missing filled: 0
+KonaTRI missing filled: 0
+KonaWEI missing filled: 0
+Kona30mDEM missing filled: 0
+slopegradd missing filled: 0
+slopegradw missing filled: 0
+Kona predictors 10 -> with terrain 28 ; statewide 11 -> 31 
+               model       train     n            r2     rmse        bias
+              <char>      <char> <int>         <num>    <num>       <num>
+1:              Kona  with zeros   235 -1.5536153767 237.6336 -153.704720
+2:              Kona forest only   235  0.0001294465 148.6712    8.355607
+3:      Kona+terrain  with zeros   235 -1.5904819359 239.3623 -169.028758
+4:      Kona+terrain forest only   235  0.0292146372 146.5204    9.035397
+5:         statewide  with zeros   234 -2.1614956781 226.9746 -153.454475
+6:         statewide forest only   234  0.0472475975 124.5385    3.358827
+7: statewide+terrain  with zeros   234 -2.1569076220 226.8210 -167.619204
+8: statewide+terrain forest only   234  0.0648820128 123.4391    4.905713
+            rho     rho_min    rho_max
+          <num>       <num>      <num>
+1:  0.029161743 -0.03452893 0.14062249
+2:  0.300619157  0.19880163 0.38631030
+3:  0.011931168 -0.01949014 0.09740353
+4:  0.300379483  0.20252249 0.34997827
+5:  0.059899289 -0.01252245 0.10656374
+6:  0.317761013  0.19882273 0.42731160
+7: -0.005638263 -0.04921831 0.04825833
+8:  0.302086544  0.22955356 0.38571024
+map rule (with zeros): delta rho -0.017 (needs >= 0.05), delta RMSE +1.7 (needs <= 0) -> keep forest of record
+Kona+terrain OOB R2 0.259 ; permutation importance rank of terrain: Kona30mDEM 7, slopegradd 10, slopegradw 11, KonaSKF 12, KonaTVF 13, KonaSlope 14, KonaWEI 15, KonaTPI 16, KonaMBI 17, KonaSWI 18, KonaNrmHt 19, KonaTRI 20, KonaLSfac 21, KonaTWI 22, KonaSlpLen 23, KonaLandFrm 24, KonaSPI 25, KonaMidSlpPos 26, KonaAng 27, KonaConvInx 28 
+DONE

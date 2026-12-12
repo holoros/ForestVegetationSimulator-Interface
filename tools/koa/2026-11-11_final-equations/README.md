@@ -232,7 +232,9 @@ With SDI held at the median plot value and *BAL* / *BA* at 0.5, diameter growth 
 | Anchored height form A2 | Picked by the interval-width rule of script 45; J1 kept by the authors' choice and reported | J1 asymptote at median natural BYI 21.98 m (20.95 to 23.16) | `142/45.log`, `142/67.log` |
 | Height forms A1 and B2 in the scenarios | Sensitivity only | 2.7 to 7.8 m taller than J1 at 100 years; assumed volume 14 to 36% larger | `142/83c.log` |
 | Relative density capped at 1.0 | Sensitivity only, not deployed | Supplement v143, Section S6 | `142/58.log` |
-| Stand-level mortality forms | None preferred to E6r | Supplement v143, Table S12 | `142/35.log` |
+| Stand-level mortality forms | None preferred to E6r | Supplement v144, Table S13 | `142/35.log` |
+| Site terms in E4r in place of or beside BYI: climate and soil, 20 terrain variables by lasso in fold, a height-diameter index (measured or mapped from FIA), basal area and dominant height growth indices (mapped from the FIA 2010 to 2019 remeasurement, or from the first interval of 50 remeasured growth plots) | None adopted under the rule (held-out RMSE at least 1% lower and no higher in either origin); BYI kept | Held-out RMSE 1.139 cm yr⁻¹ with BYI; climate, soil and terrain 1.111 (−2.5%) but natural origin +4.8% and no terrain term kept on all data; climate and soil +1.7%; terrain +2.6%; HDI +1.2% measured, +6.4% mapped; FIA growth indices +2.2 to +7.1%; first-interval growth indices +2.2 to +2.7% | `byialt/97.log`, `byialt/97b.log`, `byialt/97a.log` |
+| BYI forests with the 20 terrain variables added | Not adopted; Spearman correlation among forested plots under 20 km blocks 0.012 against 0.029 (Kona, trained with zeros) | Rule: rise of at least 0.05 | `byialt/98.log` |
 
 ## The thinning correction
 
@@ -248,7 +250,7 @@ The scripts read model frames that are not on GitHub. The Zenodo record contains
 
 ## Supplement numbering
 
-Supplement v143 (manuscript v152) numbers its tables and figures in the order they are first cited. Earlier supplements, the Zenodo packages to 1.15.6, `CHANGELOG.md` and `notes/` use the old numbers. Old to new: Tables S6 to S7, S7 to S6, S9 to S13, S10 to S14, S11 to S15, S12 to S16, S13 to S19, S14 to S11, S15 to S10, S16 to S9, S18 to S12, S19 to S20, S20 to S21 and S21 to S18 (S1 to S5, S8 and S17 keep their numbers); Figs. S1 to S2 and S2 to S1 (S3 keeps its number).
+Supplement v143 (manuscript v152) numbers its tables and figures in the order they are first cited. Supplement v144 (manuscript v153) adds Table S12, the comparison of site terms, so its Tables S13 to S22 are Tables S12 to S21 of v143. Earlier supplements, the Zenodo packages to 1.15.6, `CHANGELOG.md` and `notes/` use the old numbers. Old to new: Tables S6 to S7, S7 to S6, S9 to S13, S10 to S14, S11 to S15, S12 to S16, S13 to S19, S14 to S11, S15 to S10, S16 to S9, S18 to S12, S19 to S20, S20 to S21 and S21 to S18 (S1 to S5, S8 and S17 keep their numbers); Figs. S1 to S2 and S2 to S1 (S3 keeps its number).
 
 ## File manifest
 
@@ -272,6 +274,7 @@ Supplement v143 (manuscript v152) numbers its tables and figures in the order th
 | `out/v142/`, `out/bakuzis_142/`, `out/figs_v142/` | Other 1.15.1 outputs, the Bakuzis matrix runs and the 1.15.1 figures |
 | `scripts/91_fig4_primary_v150.R` to `scripts/94_fig4_grid_v151.R`, `logs/142/91_fig4_primary.log` to `logs/142/94_fig4_grid.log` | Benchmark figure of the manuscript (Fig. 4): primary benchmark, SDI, volume and biomass, and the 4 × 4 grid by origin |
 | `scripts/95_fig4_grid_v152.R`, `scripts/96_fig3_v152.R`, `logs/142/95_fig4_grid_v152.log`, `logs/142/96_fig3_v152.log` | Figs. 4 and 3 of manuscript v152, redrawn with the SDI unit written as stems ha⁻¹ |
+| `2026-12-12_koa-byi-alternatives_PREREG.md`, `notes/2026-12-12_koa-byi-alternatives_RUN.md`, `scripts/97a_alt_indices.R`, `scripts/97_alt_growth_test.R`, `scripts/97b_growth_intercept.R`, `scripts/98_byi_map_terrain.R`, `logs/byialt/`, `out/byialt/` | Comparison of BYI with alternative site terms (firebreather job koa_byialt_20261212; rule written before the fits): supplement v144 Sections S2.2 and S3.3 and Table S12. The two `*_run1_failed.log` files record the first run, stopped by negative increments in a log (Deviation 1 of the rule file) |
 | `Fig3_equations.png` | Manuscript Fig. 3 as in v152 (script 96) |
 | `Fig5_projections.png` | Manuscript Fig. 5 as built for v142 |
 | `Fig4_benchmark.png` | Manuscript Fig. 4 as in v152 (script 95): SDI, height, volume and biomass, observed against projected and error by horizon, natural origin and planted |
@@ -280,9 +283,11 @@ Supplement v143 (manuscript v152) numbers its tables and figures in the order th
 
 ## How to cite
 
-Weiskittel, A.R., Sprecher, I., Gottesman, A., Rice, B., 2026. Acacia koa individual-tree growth and yield data and prediction functions (Hawaii, 1949–2025). Version 1.15.6. Zenodo. https://doi.org/10.5281/zenodo.24745918
+Weiskittel, A.R., Sprecher, I., Gottesman, A., Rice, B., 2026. Acacia koa individual-tree growth and yield data and prediction functions (Hawaii, 1949–2025). Version 1.15.7. Zenodo. https://doi.org/10.5281/zenodo.24748734
 
-Versions 1.15.2 to 1.15.6 carry the 1.15.1 equations with updated documentation, supplements and figures. Earlier versions include 1.15.1 (https://doi.org/10.5281/zenodo.24432587) and 1.15.0 (https://doi.org/10.5281/zenodo.24425094). The concept DOI for all versions is 10.5281/zenodo.21081014.
+Version 1.15.7 adds the comparison of site terms; its DOI is reserved and resolves once the authors publish the record. Version 1.15.6 (https://doi.org/10.5281/zenodo.24745918) is the latest published version before it.
+
+Versions 1.15.2 to 1.15.7 carry the 1.15.1 equations with updated documentation, supplements and figures. Earlier versions include 1.15.1 (https://doi.org/10.5281/zenodo.24432587) and 1.15.0 (https://doi.org/10.5281/zenodo.24425094). The concept DOI for all versions is 10.5281/zenodo.21081014.
 
 ## Licence and contact
 
