@@ -46,20 +46,20 @@ xy <- function(X) { lat0 <- mean(X$LAT); list(x = (X$LON - mean(X$LON)) * 111.32
 rf <- function(D, seed = 42) ranger(y ~ ., data = D, num.trees = 500, mtry = 3, min.node.size = 5, seed = seed, num.threads = NT)
 cv20 <- function(D, cx, cy) { out <- list(); for (rr in 1:10) { set.seed(20261201 + rr); ox <- runif(1, 0, 20); oy <- runif(1, 0, 20); blk <- paste(floor((cx + ox) / 20), floor((cy + oy) / 20)); ub <- unique(blk)
     fo <- sample(rep_len(1:10, length(ub)))[match(blk, ub)]; pp <- numeric(nrow(D)); for (f in unique(fo)) { te <- which(fo == f); pp[te] <- predict(rf(D[-te, ], 42 + rr), D[te, ])$predictions }
-    out[[rr]] <- data.table(rep = rr, n = nrow(D), r2 = 1 - sum((D$y - pp)^2) / sum((D$y - mean(D$y))^2), rho = cor(D$y, pp, method = "spearman"), rmse = sqrt(mean((D$y - pp)^2))) }; rbindlist(out) }
+    PM[[length(PM) + 1]] <<- data.table(tag = TAG, rep = rr, block = blk, y = D$y, pred = pp); out[[rr]] <- data.table(rep = rr, n = nrow(D), r2 = 1 - sum((D$y - pp)^2) / sum((D$y - mean(D$y))^2), rho = cor(D$y, pp, method = "spearman"), rmse = sqrt(mean((D$y - pp)^2))) }; rbindlist(out) }
 g <- as.data.frame(fread(file.path(W, "inputs/PLT.GEO.V2_v102.csv")))
 fp <- unique(rbindlist(lapply(c("dDBH", "dHT"), function(x) fread(file.path(W, sprintf("frames/final/%s_NO_v103_model.csv", x)), select = c("Data", "Install", "Plot", "BYI"), colClasses = list(character = c("Install", "Plot"))))))
 fp <- fp[!duplicated(paste(Data, Install, Plot))]
 gi <- ifelse(fp$Data == "FIA", match(fp$Install, as.character(g$Install)), match(paste(fp$Data, fp$Install, fp$Plot), paste(g$Data, g$Install, g$Plot))); G <- g[gi, ]
-GP <- data.table(Data = fp$Data, Install = fp$Install, Plot = fp$Plot, BYI = fp$BYI); MS <- list()
+PM <- list(); GP <- data.table(Data = fp$Data, Install = fp$Install, Plot = fp$Plot, BYI = fp$BYI); MS <- list()
 for (ix in names(IX)) { a <- mkD(fr$k, kv, ix); b <- mkD(fr$w, wv, ix); fk2 <- rf(a$D); fw2 <- rf(b$D)
-  ck <- xy(fr$k[a$k]); MS[[ix]] <- data.table(index = ix, forest = "Kona", cv20(a$D, ck$x, ck$y))
+  ck <- xy(fr$k[a$k]); TAG <- ix; MS[[ix]] <- data.table(index = ix, forest = "Kona", cv20(a$D, ck$x, ck$y))
   nk <- G[, kv]; okk <- complete.cases(nk) & !is.na(gi) & as.character(nk$PTYPE) %in% levels(a$D$PTYPE); nk$PTYPE <- factor(nk$PTYPE, levels = levels(a$D$PTYPE)); nw <- G[, wv]; okw <- complete.cases(nw) & !is.na(gi)
   pk2 <- rep(NA_real_, nrow(G)); pw2 <- pk2; if (any(okk)) pk2[okk] <- predict(fk2, nk[okk, ])$predictions; if (any(okw)) pw2[okw] <- predict(fw2, nw[okw, ])$predictions
   GP[[ix]] <- ifelse(okk, pk2, pw2)
   cat(sprintf("%s: Kona training plots %d OOB R2 %.3f ; statewide %d OOB R2 %.3f ; growth plots Kona %d statewide %d missing %d ; Spearman with BYI at growth plots %.2f\n", ix, nrow(a$D), fk2$r.squared, nrow(b$D), fw2$r.squared, sum(okk), sum(!okk & okw), sum(!okk & !okw), cor(GP$BYI, GP[[ix]], method = "spearman", use = "complete.obs"))) }
 GP <- merge(GP, pk[, .(Data, Install = as.character(Install), Plot = as.character(Plot), hdi_m)], by = c("Data", "Install", "Plot"), all.x = TRUE)
 cat(sprintf("hdi_m: growth plots with a value %d of %d ; Spearman with BYI %.2f, with hdi_map %.2f\n", sum(is.finite(GP$hdi_m)), nrow(GP), cor(GP$BYI, GP$hdi_m, method = "spearman", use = "complete.obs"), cor(GP$hdi_map, GP$hdi_m, method = "spearman", use = "complete.obs")))
-saveRDS(GP, file.path(O, "alt_index_growthplots_RESTRICTED.rds"))
+saveRDS(GP, file.path(O, "alt_index_growthplots_ci_RESTRICTED.rds")); saveRDS(rbindlist(PM), file.path(O, "map97a_oof_RESTRICTED.rds"))
 S <- rbindlist(MS)[, .(n = n[1], r2 = mean(r2), rho = mean(rho), rmse = mean(rmse), r2_min = min(r2), r2_max = max(r2)), by = .(index, forest)]
-cat("map skill, 20 km blocked CV, forest only, 10 repetitions:\n"); print(S); fwrite(S, "97a_map_skill_alt_indices.csv"); cat("DONE\n")
+cat("map skill, 20 km blocked CV, forest only, 10 repetitions:\n"); print(S); fwrite(S, "97a_map_skill_alt_indices_ci.csv"); cat("DONE\n")

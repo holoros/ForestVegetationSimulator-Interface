@@ -48,14 +48,15 @@ runm <- function(nm) { mod <- MOD[[nm]]; isl <- isTRUE(mod$lasso)
   cv <- parallel::mclapply(sort(unique(d$fold_s)), function(k) { trn <- d[fold_s != k]; te <- d[fold_s == k]; Mtr <- M[fold != k]; zz <- mod$z; sel <- character(0)
     if (isl) { TP <- tprep(trn, te); sel <- lasso_sel(trn, Mtr, mod, TP$P)$sel; trn <- merge(trn, TP$P, by = "pid", sort = FALSE); te <- merge(te, TP$Q, by = "pid", sort = FALSE); zz <- c(zz, sel); p0 <- c(b5, mod$g0, rep(0, length(sel))) } else p0 <- full$p
     f <- fitZ(trn, Zm(zz, trn), smf(mod$s, Mtr, trn), p0)
-    list(sel = sel, pr = data.table(planted = te$planted, Data = te$Data, obs = (te$S1 - te$S0) / te$yip, pred = (projZ(f$p, te, Zm(zz, te), smf(mod$s, Mtr, te), start_only = TRUE)$end - te$S0) / te$yip)) }, mc.cores = 4)
+    list(sel = sel, pr = data.table(fold = k, ins = paste(te$Data, te$Install), planted = te$planted, Data = te$Data, obs = (te$S1 - te$S0) / te$yip, pred = (projZ(f$p, te, Zm(zz, te), smf(mod$s, Mtr, te), start_only = TRUE)$end - te$S0) / te$yip)) }, mc.cores = 4)
   pr <- rbindlist(lapply(cv, `[[`, "pr")); sf <- table(unlist(lapply(cv, `[[`, "sel"))); nfold <- length(cv)
   r <- function(x) sqrt(mean((x$obs - x$pred)^2))
   cat(sprintf("%-9s site coefficients %s%s ; in-sample weighted SSE %.1f ; held-out RMSE %.4f (natural %.4f, planted %.4f) bias %.4f (natural %.4f, planted %.4f) ; by source %s\n", nm, paste(round(full$p[-(1:5)], 3), collapse = " "),
     if (isl) sprintf(" [full-data terrain: %s ; selected in folds (of %d): %s]", if (length(fullsel)) paste(sub("t_Kona|t_", "", fullsel), collapse = ",") else "none", nfold, if (length(sf)) paste(sprintf("%s %d", sub("t_Kona|t_", "", names(sf)), as.integer(sf)), collapse = ", ") else "none") else "",
     full$wsse, r(pr), r(pr[planted == 0]), r(pr[planted == 1]), mean(pr$obs - pr$pred), mean(pr[planted == 0, obs - pred]), mean(pr[planted == 1, obs - pred]),
     paste(pr[, .(v = sqrt(mean((obs - pred)^2))), by = Data][order(Data), sprintf("%s %.3f", Data, v)], collapse = ", ")))
+  PRED[[nm]] <<- pr
   data.table(model = nm, rmse = r(pr), rmse_nat = r(pr[planted == 0]), rmse_pl = r(pr[planted == 1]), bias = mean(pr$obs - pr$pred)) }
 res <- rbindlist(lapply(names(MOD), runm))
 B <- res[model == "byi"]; res[, `:=`(pct = round(100 * (rmse / B$rmse - 1), 2), pct_nat = round(100 * (rmse_nat / B$rmse_nat - 1), 2), pct_pl = round(100 * (rmse_pl / B$rmse_pl - 1), 2))]
-res[, adopt := model != "byi" & pct <= -1 & pct_nat <= 0 & pct_pl <= 0]; print(res); fwrite(res, "~/jobs/koa_byialt_20261212/97_partA_results.csv"); cat("DONE\n")
+res[, adopt := model != "byi" & pct <= -1 & pct_nat <= 0 & pct_pl <= 0]; print(res); saveRDS(PRED, path.expand("~/restricted/koa_byialt_20261212/pred97_RESTRICTED.rds")); fwrite(res, "~/jobs/koa_byialt_20261212/ci/97_partA_results.csv"); cat("DONE\n")

@@ -1,0 +1,75 @@
+A all intervals : installations 60 (majority natural origin 28 ), resampled within origin stratum
+B later intervals : installations 37 (majority natural origin 5 ), resampled within origin stratum
+                 part    model  rmse             ci                  pct
+               <char>   <char> <num>         <char>               <char>
+ 1:   A all intervals      byi 1.139 1.011 to 1.284  +0.0 (+0.0 to +0.0)
+ 2:   A all intervals    byi_o 1.143 1.014 to 1.289  +0.4 (-0.1 to +0.8)
+ 3:   A all intervals   none_o 1.163 1.052 to 1.283  +2.1 (-4.2 to +7.6)
+ 4:   A all intervals       cs 1.158 1.046 to 1.278  +1.7 (-1.8 to +6.8)
+ 5:   A all intervals      ter 1.169 1.069 to 1.274  +2.6 (-3.6 to +9.5)
+ 6:   A all intervals   cs_ter 1.111 0.990 to 1.239  -2.5 (-7.7 to +1.1)
+ 7:   A all intervals  byi_ter 1.157 1.036 to 1.293  +1.6 (-2.4 to +6.6)
+ 8:   A all intervals    hdi_m 1.153 1.044 to 1.268  +1.2 (-5.5 to +7.1)
+ 9:   A all intervals  hdi_map 1.212 1.095 to 1.326 +6.4 (+0.0 to +15.7)
+10:   A all intervals  bgi_map 1.220 1.103 to 1.341 +7.1 (+0.6 to +14.2)
+11:   A all intervals dhgi_map 1.165 1.057 to 1.278  +2.2 (-4.1 to +8.1)
+12: B later intervals      byi 1.118 1.026 to 1.214  +0.0 (+0.0 to +0.0)
+13: B later intervals    byi_o 1.124 1.028 to 1.223  +0.5 (+0.2 to +0.9)
+14: B later intervals   none_o 1.125 1.048 to 1.209  +0.6 (-4.0 to +5.0)
+15: B later intervals    hdi_m 1.124 1.045 to 1.207  +0.5 (-4.1 to +5.0)
+16: B later intervals      bgi 1.149 1.056 to 1.245  +2.7 (-0.9 to +6.0)
+17: B later intervals     dhgi 1.143 1.055 to 1.239  +2.2 (-3.4 to +7.9)
+                      nat                   pl p_rule installations inst_nat
+                   <char>               <char>  <num>         <int>    <num>
+ 1:   +0.0 (+0.0 to +0.0)  +0.0 (+0.0 to +0.0)     NA            60       28
+ 2:   -0.1 (-0.9 to +0.4)  +0.4 (-0.1 to +0.8)  0.000            60       28
+ 3:   +3.8 (-0.8 to +9.4)  +2.0 (-4.5 to +7.8)  0.011            60       28
+ 4:   +5.8 (+2.3 to +8.7)  +1.5 (-1.9 to +6.8)  0.000            60       28
+ 5: +25.3 (+2.4 to +60.0)  +1.7 (-4.7 to +8.7)  0.000            60       28
+ 6:   +4.8 (-0.9 to +8.4)  -2.8 (-8.3 to +1.0)  0.030            60       28
+ 7:   +2.4 (-0.8 to +6.5)  +1.5 (-2.5 to +6.8)  0.020            60       28
+ 8:  +5.5 (-0.4 to +13.8)  +1.0 (-6.0 to +7.2)  0.013            60       28
+ 9: +12.0 (+0.5 to +34.2) +6.2 (-0.4 to +16.1)  0.001            60       28
+10:  +6.4 (-0.2 to +18.1) +7.2 (+0.4 to +14.5)  0.002            60       28
+11:  +5.6 (+1.3 to +11.0)  +2.1 (-4.4 to +8.2)  0.003            60       28
+12:   +0.0 (+0.0 to +0.0)  +0.0 (+0.0 to +0.0)     NA            37        5
+13:   -0.6 (-1.2 to -0.0)  +0.6 (+0.2 to +0.9)  0.000            37        5
+14:  +6.3 (-1.5 to +18.0)  +0.5 (-4.2 to +5.0)  0.005            37        5
+15:  +8.0 (-1.1 to +21.2)  +0.4 (-4.3 to +5.0)  0.005            37        5
+16:  +5.0 (-5.0 to +14.5)  +2.7 (-1.0 to +6.1)  0.002            37        5
+17:  +5.5 (-2.1 to +16.9)  +2.2 (-3.6 to +8.0)  0.005            37        5
+                                                          tag    rho rho_lo
+                                                       <char>  <num>  <num>
+ 1:                                           Kona with zeros  0.029 -0.137
+ 2:                                          Kona forest only  0.301  0.064
+ 3:                                   Kona+terrain with zeros  0.012 -0.140
+ 4:                                  Kona+terrain forest only  0.300  0.086
+ 5:                                      statewide with zeros  0.060 -0.102
+ 6:                                     statewide forest only  0.318  0.084
+ 7:                              statewide+terrain with zeros -0.006 -0.154
+ 8:                             statewide+terrain forest only  0.302  0.098
+ 9:             Kona+terrain with zeros minus Kona with zeros -0.017 -0.123
+10:           Kona+terrain forest only minus Kona forest only  0.000 -0.126
+11:   statewide+terrain with zeros minus statewide with zeros -0.066 -0.165
+12: statewide+terrain forest only minus statewide forest only -0.016 -0.138
+13:                                                   hdi_map  0.502  0.325
+14:                                                   bgi_map  0.135 -0.050
+15:                                                  dhgi_map -0.065 -0.239
+    rho_hi     r2  r2_lo  r2_hi
+     <num>  <num>  <num>  <num>
+ 1:  0.201 -1.554 -3.015 -0.895
+ 2:  0.479  0.000 -0.231  0.155
+ 3:  0.178 -1.590 -2.952 -0.942
+ 4:  0.477  0.029 -0.155  0.150
+ 5:  0.199 -2.161 -3.302 -1.450
+ 6:  0.490  0.047 -0.196  0.206
+ 7:  0.143 -2.157 -3.147 -1.516
+ 8:  0.472  0.065 -0.095  0.172
+ 9:  0.098     NA     NA     NA
+10:  0.147     NA     NA     NA
+11:  0.046     NA     NA     NA
+12:  0.124     NA     NA     NA
+13:  0.633  0.247  0.070  0.376
+14:  0.311 -0.083 -0.277  0.058
+15:  0.111 -0.218 -0.558 -0.069
+DONE

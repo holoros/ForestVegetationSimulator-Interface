@@ -38,8 +38,8 @@ cv <- rbindlist(parallel::mclapply(sort(unique(D2$fold_s)), function(k) { trn <-
   trn <- add(trn); te <- add(te)
   for (nm in MOD) { z <- switch(nm, byi = "zb", byi_o = "zb", none_o = character(0), hdi_m = "z_hdi_m", bgi = "lbgi", dhgi = "ldh"); s <- if (nm == "byi") "eq2" else "origin"
     g0 <- switch(nm, byi = bg[[5]], byi_o = bg[[5]], none_o = numeric(0), 0); f <- fitZ(trn, Zm(z, trn), smf(s, Mtr, trn), c(b5, g0))
-    out[[nm]] <- data.table(model = nm, fold = k, coef = if (length(z)) f$p[6] else NA_real_, planted = te$planted, Data = te$Data, obs = (te$S1 - te$S0) / te$yip, pred = prd(f, te, Zm(z, te), smf(s, Mtr, te))) }
+    out[[nm]] <- data.table(model = nm, fold = k, ins = paste(te$Data, te$Install), coef = if (length(z)) f$p[6] else NA_real_, planted = te$planted, Data = te$Data, obs = (te$S1 - te$S0) / te$yip, pred = prd(f, te, Zm(z, te), smf(s, Mtr, te))) }
   rbindlist(out) }, mc.cores = 4)); if (inherits(cv, "try-error")) print(cv)
 res <- cv[, .(rmse = r(.SD), rmse_nat = r(.SD[planted == 0]), rmse_pl = r(.SD[planted == 1]), bias = mean(obs - pred), coef_median = median(unique(.SD[, .(fold, coef)])$coef)), by = model]
 B <- res[model == "byi"]; res[, `:=`(pct = round(100 * (rmse / B$rmse - 1), 2), pct_nat = round(100 * (rmse_nat / B$rmse_nat - 1), 2), pct_pl = round(100 * (rmse_pl / B$rmse_pl - 1), 2))]
-res[, adopt := model != "byi" & pct <= -1 & pct_nat <= 0 & pct_pl <= 0]; print(res); fwrite(res, "~/jobs/koa_byialt_20261212/97b_partB_results.csv"); cat("DONE\n")
+res[, adopt := model != "byi" & pct <= -1 & pct_nat <= 0 & pct_pl <= 0]; print(res); saveRDS(cv, path.expand("~/restricted/koa_byialt_20261212/pred97b_RESTRICTED.rds")); fwrite(res, "~/jobs/koa_byialt_20261212/ci/97b_partB_results.csv"); cat("DONE\n")
