@@ -271,8 +271,10 @@ Supplement v143 (manuscript v152) numbers its tables and figures in the order th
 | `out/v142/workbook_*_72.csv` | 200-year grid and fitted curves behind the Forest Solutions yield workbook |
 | `out/v142/`, `out/bakuzis_142/`, `out/figs_v142/` | Other 1.15.1 outputs, the Bakuzis matrix runs and the 1.15.1 figures |
 | `scripts/91_fig4_primary_v150.R` to `scripts/94_fig4_grid_v151.R`, `logs/142/91_fig4_primary.log` to `logs/142/94_fig4_grid.log` | Benchmark figure of the manuscript (Fig. 4): primary benchmark, SDI, volume and biomass, and the 4 × 4 grid by origin |
-| `Fig3_equations.png`, `Fig5_projections.png` | Manuscript figures 3 and 5 as built for v142 |
-| `Fig4_benchmark.png` | Manuscript Fig. 4 as in v151 and v152: SDI, height, volume and biomass, observed against projected and error by horizon, natural origin and planted |
+| `scripts/95_fig4_grid_v152.R`, `scripts/96_fig3_v152.R`, `logs/142/95_fig4_grid_v152.log`, `logs/142/96_fig3_v152.log` | Figs. 4 and 3 of manuscript v152, redrawn with the SDI unit written as stems ha⁻¹ |
+| `Fig3_equations.png` | Manuscript Fig. 3 as in v152 (script 96) |
+| `Fig5_projections.png` | Manuscript Fig. 5 as built for v142 |
+| `Fig4_benchmark.png` | Manuscript Fig. 4 as in v152 (script 95): SDI, height, volume and biomass, observed against projected and error by horizon, natural origin and planted |
 
 `out/scenarios_long_rdbyi.csv`, `out/benchmark_rdbyi.csv`, `out/coverage_rdbyi.csv` and `workbook/*_rdbyi.csv` are the 1.13.0 outputs of November 11, 2026, kept because earlier deposits refer to them; do not use them for 1.15.1. `METHODS_SUMMARY.md` and `notes/` are provenance for earlier versions.
 
