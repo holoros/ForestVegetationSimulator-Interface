@@ -1,0 +1,36 @@
+fold RNG kind: L'Ecuyer-CMRG 
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+common: mortality frame rows 6722 deaths 845 ; refit against the fit of record, largest difference 4.45e-06 
+heights measured (basal-area share), median: 1  mean: 0.989 
+stand-level Chave vs tree-level Chave on observed lists: median ratio 1.0051  range 1.0005 to 1.0301 
+Warning messages:
+1: In transformation$transform(x) : NaNs produced
+2: In transformation$transform(x) : NaNs produced
+3: In transformation$transform(x) : NaNs produced
+4: In transformation$transform(x) : NaNs produced
+5: In transformation$transform(x) : NaNs produced
+6: In transformation$transform(x) : NaNs produced
+7: In transformation$transform(x) : NaNs produced
+8: In transformation$transform(x) : NaNs produced
+Warning messages:
+1: In transformation$transform(x) : NaNs produced
+2: In transformation$transform(x) : NaNs produced
+3: In transformation$transform(x) : NaNs produced
+4: In transformation$transform(x) : NaNs produced
+5: In transformation$transform(x) : NaNs produced
+6: In transformation$transform(x) : NaNs produced
+7: In transformation$transform(x) : NaNs produced
+8: In transformation$transform(x) : NaNs produced
+      var  origin n_plot_horizons mean_error_pct slope_pct_per_yr     lo    hi clipped
+   <char>  <char>           <num>          <num>            <num>  <num> <num>   <num>
+1:    sdi Natural              27          28.11            -0.16  -3.10  2.06       2
+2:    sdi Planted             155          22.31            -1.27 -25.78  0.32       7
+3:     ht Natural              27          -4.86            -1.35  -2.12 -0.67       0
+4:     ht Planted             155           4.90             0.19  -0.59  2.69       1
+5:    vol Natural              27          29.12            -2.50  -7.16  0.75       2
+6:    vol Planted             155          55.96            -2.66 -48.19  0.41      12
+7:    agb Natural              27          28.95            -2.40  -6.71  0.86       2
+8:    agb Planted             155          52.98            -2.51 -45.82  0.45      12
+Fig4 grid done rho 0.55 
