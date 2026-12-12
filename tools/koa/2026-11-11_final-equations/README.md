@@ -286,7 +286,7 @@ Supplement v143 (manuscript v152) numbers its tables and figures in the order th
 
 Weiskittel, A.R., Sprecher, I., Gottesman, A., Rice, B., 2026. Acacia koa individual-tree growth and yield data and prediction functions (Hawaii, 1949–2025). Version 1.15.7. Zenodo. https://doi.org/10.5281/zenodo.24748734
 
-Version 1.15.7 adds the comparison of site terms; its DOI is reserved and resolves once the authors publish the record. Version 1.15.6 (https://doi.org/10.5281/zenodo.24745918) is the latest published version before it.
+Version 1.15.7 (published December 12, 2026) adds the comparison of site terms and carries supplement v148 and a snapshot of this folder at commit 9309113. Version 1.15.6 (https://doi.org/10.5281/zenodo.24745918) is the version before it.
 
 Versions 1.15.2 to 1.15.7 carry the 1.15.1 equations with updated documentation, supplements and figures. Earlier versions include 1.15.1 (https://doi.org/10.5281/zenodo.24432587) and 1.15.0 (https://doi.org/10.5281/zenodo.24425094). The concept DOI for all versions is 10.5281/zenodo.21081014.
 
