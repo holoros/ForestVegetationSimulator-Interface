@@ -1,0 +1,23 @@
+fold RNG kind: L'Ecuyer-CMRG 
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+common: mortality frame rows 6722 deaths 845 ; refit against the fit of record, largest difference 4.45e-06 
+Warning message:
+Using ragg device as default. Ignoring `type` and `antialias` arguments 
+Warning messages:
+1: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for 'Bias −3%' in 'mbcsToSbcs': - substituted for − (U+2212)
+2: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for '(95% CI −0.75 to 0.94)' in 'mbcsToSbcs': - substituted for − (U+2212)
+3: In grid.Call.graphics(C_text, as.graphicsAnnot(x$label), x$x, x$y,  :
+  for '(95% CI −0.60 to 0.86)' in 'mbcsToSbcs': - substituted for − (U+2212)
+      var  origin     n slope     lo    hi    rmse bias_pct
+   <char>  <char> <num> <num>  <num> <num>   <num>    <num>
+1:   surv Natural    12 0.965  0.630 1.476   0.238   -3.046
+2:   surv Planted    41 0.778 -1.592 0.939   0.177    8.032
+3:    sdi Natural    12 0.124 -0.749 0.938 351.306   23.508
+4:    sdi Planted    41 1.111  0.870 1.338  97.854   -5.387
+5:     ba Natural    12 0.068 -0.600 0.864  17.640   28.529
+6:     ba Planted    41 1.160  0.862 1.447   5.589   -7.827
+Fig4 primary done

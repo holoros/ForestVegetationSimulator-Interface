@@ -19,7 +19,7 @@ Abbreviations used throughout: BA, basal area of live koa; TPH, live koa stems p
 | `hi95` | Numeric | As `estimate` | 97.5th percentile of the kept resamples |
 | `n_boot` | Integer | count | Resamples behind the row: 1,986 for S1, E4r and E6r (one joint bootstrap); 500 for E2 and E5 (height and increment frames resampled together); 2,000 for E3e; 1,723 for IG |
 
-**Table 2.** Values of `term` by equation, with the symbol used in `README.md` and the predictor each coefficient multiplies. Predictor units are cm for DBH, m for HT, m² ha⁻¹ for BA and BAL, and Mg ha⁻¹ for BYI. The responses are ln(SDImax) for S1, height in m for E2, height increment in m yr⁻¹ for E5, crown base in m for E3e, ln(annual diameter increment in cm yr⁻¹) for E4r, the complementary log-log of the annual probability of death for E6r, and ingrowth in trees ha⁻¹ yr⁻¹ for IG.
+**Table 2.** Values of `term` by equation, with the symbol used in `README.md` and the predictor each coefficient multiplies. Predictor units are cm for DBH, m for HT, m² ha⁻¹ for BA and BAL, and Mg ha⁻¹ for BYI. The responses are ln(SDImax) for S1, height in m for E2, height increment in m yr⁻¹ for E5, crown base in m for E3e, ln(annual diameter increment in cm yr⁻¹) for E4r, the complementary log-log of the annual probability of death for E6r, and ingrowth in stems ha⁻¹ yr⁻¹ for IG.
 
 | Equation | `term` | Symbol | Multiplies |
 |:---:|:---:|:---:|:---:|
@@ -58,11 +58,11 @@ Abbreviations used throughout: BA, basal area of live koa; TPH, live koa stems p
 
 ## out/v142/scenarios_long_j1.csv
 
-**Table 3.** Point projections and Monte Carlo bands for six scenarios (Table 4 of manuscript v142), 7,272 rows: two origins by three BYI levels by two treatments of SDImax by 101 years by six variables, written by script 51. Each scenario starts from one real tree list per origin; the planted list is the planted visit with at least 30 trees closest to the median QMD and stems of such visits. BYI levels are 170, 317 and 400 Mg ha⁻¹ (natural) and 116, 159 and 308 Mg ha⁻¹ (planted). Bands are percentiles of 500 draws of a joint bootstrap row, a plot increment multiplier, tree-year variation and a plot mortality multiplier, with the height coefficients held at their estimates. Columns are those of Table H3 below. In this file `n_bad` is 0 or 1 in every cell, and 58 cells in all, from one draw of the planted high-BYI scenario with SDImax deviation from year 91 onward, left out a non-finite draw.
+**Table 3.** Point projections and Monte Carlo bands for six scenarios (manuscript Table 4), 7,272 rows: two origins by three BYI levels by two treatments of SDImax by 101 years by six variables, written by script 51. Each scenario starts from one real tree list per origin; the planted list is the planted visit with at least 30 trees closest to the median QMD and stems of such visits. BYI levels are 170, 317 and 400 Mg ha⁻¹ (natural) and 116, 159 and 308 Mg ha⁻¹ (planted). Bands are percentiles of 500 draws of a joint bootstrap row, a plot increment multiplier, tree-year variation and a plot mortality multiplier, with the height coefficients held at their estimates. Columns are those of Table H3 below. In this file `n_bad` is 0 or 1 in every cell, and 58 cells in all, from one draw of the planted high-BYI scenario with SDImax deviation from year 91 onward, left out a non-finite draw.
 
 ## out/v142/ingrowth_bracket_j1.csv
 
-**Table 4.** Deterministic natural-stand scenarios under three ingrowth assumptions, 1,809 rows, written by script 51.
+**Table 4.** Deterministic natural origin scenarios under three ingrowth assumptions, 1,809 rows, written by script 51.
 
 | Column | Type | Unit | Meaning |
 |:---:|:---:|:---:|:---:|
@@ -71,12 +71,12 @@ Abbreviations used throughout: BA, basal area of live koa; TPH, live koa stems p
 | `byi` | Numeric | Mg ha⁻¹ | BYI of the scenario |
 | `year` | Integer | yr | Years from the starting list |
 | `BA` | Numeric | m² ha⁻¹ | Basal area |
-| `TPH` | Numeric | trees ha⁻¹ | Stems |
+| `TPH` | Numeric | stems ha⁻¹ | Stems |
 | `QMD` | Numeric | cm | Quadratic mean diameter |
 | `HT` | Numeric | m | Basal-area-weighted mean height |
 | `VOL` | Numeric | m³ ha⁻¹ | Assumed volume, 0.40 × BA × HT; not a fitted volume |
 | `RD` | Numeric | none | Relative density |
-| `SDI` | Numeric | trees ha⁻¹ at 25.4 cm | Stand density index |
+| `SDI` | Numeric | stems ha⁻¹ at 25.4 cm | Stand density index |
 
 ## out/v142/benchmark_j1.csv
 
@@ -95,7 +95,7 @@ Abbreviations used throughout: BA, basal area of live koa; TPH, live koa stems p
 | `equations` | Text | none | `in-sample (script 51)` or `held out by installation (28a folds)` |
 | `site_dev` | Logical | none | FALSE: SDImax at its S1 prediction. TRUE: with a plot-level lognormal deviation |
 | `var` | Text | none | `surv`, `qmd` or `ba` |
-| `planted` | Integer or empty | none | 1 planted, 0 natural, empty for all plots |
+| `planted` | Integer or empty | none | 1 planted, 0 natural origin, empty for all plots |
 | `plots` | Integer | count | Benchmark plots in the row |
 | `coverage` | Numeric | proportion | Share of plots whose observed value lies in the band |
 | `width` | Numeric | As `var` | Mean band width |
@@ -114,13 +114,13 @@ The tables below describe the files of November 11, 2026 in `out/` and `workbook
 
 | Column | Type | Unit | Meaning |
 |:---:|:---:|:---:|:---:|
-| `planted` | Integer | none | 1 planted, 0 natural |
+| `planted` | Integer | none | 1 planted, 0 natural origin |
 | `level` | Text | none | BYI level of the scenario: `lo`, `md` or `hi`, the 10th, 50th and 90th percentile of BYI among the origin's plots |
 | `byi` | Numeric | Mg ha⁻¹ | BYI of the scenario |
-| `sdimax` | Numeric | trees ha⁻¹ at 25.4 cm | SDImax from S1 at the scenario's BYI and origin; the same value is stored in both treatments |
+| `sdimax` | Numeric | stems ha⁻¹ at 25.4 cm | SDImax from S1 at the scenario's BYI and origin; the same value is stored in both treatments |
 | `site_dev` | Logical | none | FALSE: each draw's SDImax is S1 evaluated with that draw's bootstrap row. TRUE: that value is also multiplied by a lognormal plot-level deviation whose standard deviation is the residual standard deviation of S1 |
 | `year` | Integer | yr | Years from the starting measurement of each scenario plot, 0 to 100 |
-| `var` | Text | none | `BA` (m² ha⁻¹), `TPH` (trees ha⁻¹), `QMD` (cm), `HT` (basal-area-weighted mean height, m), `VOL` (m³ ha⁻¹, the assumed 0.40 × BA × HT, not a fitted volume) or `RD` (no unit) |
+| `var` | Text | none | `BA` (m² ha⁻¹), `TPH` (stems ha⁻¹), `QMD` (cm), `HT` (basal-area-weighted mean height, m), `VOL` (m³ ha⁻¹, the assumed 0.40 × BA × HT, not a fitted volume) or `RD` (no unit) |
 | `point` | Numeric | As `var` | Deterministic projection at the coefficient estimates |
 | `p05` | Numeric | As `var` | 5th percentile of the finite draws |
 | `p50` | Numeric | As `var` | Median of the finite draws |
@@ -133,7 +133,7 @@ The tables below describe the files of November 11, 2026 in `out/` and `workbook
 
 | Column | Type | Unit | Meaning |
 |:---:|:---:|:---:|:---:|
-| `planted` | Integer | none | 1 planted, 0 natural |
+| `planted` | Integer | none | 1 planted, 0 natural origin |
 | `h` | Integer | yr | Longest horizon of the plot: years from its first eligible visit to its last usable visit, which for a thinned installation is the last visit before its first removal year |
 | `site_dev` | Logical | none | FALSE: SDImax centred on the plot's out-of-fold S1 prediction. TRUE: S1 with a plot-level lognormal deviation, as in Table H3 |
 | `var` | Text | none | `surv` (proportion of starting stems surviving), `qmd` (cm) or `ba` (m² ha⁻¹) |
@@ -144,11 +144,11 @@ The tables below describe the files of November 11, 2026 in `out/` and `workbook
 
 ### out/benchmark_rdbyi.csv
 
-**Table H5.** Observed and projected stand values for every benchmark plot-horizon, 182 rows on 53 plots (155 rows planted, 27 natural). Each plot is projected from its first visit with at least five live measured koa, with SDImax from S1 fitted without the plot's fold. Horizons of a thinned PSP installation stop before its first removal year. Rows carry no plot identifier.
+**Table H5.** Observed and projected stand values for every benchmark plot-horizon, 182 rows on 53 plots (155 rows planted, 27 natural origin). Each plot is projected from its first visit with at least five live measured koa, with SDImax from S1 fitted without the plot's fold. Horizons of a thinned PSP installation stop before its first removal year. Rows carry no plot identifier.
 
 | Column | Type | Unit | Meaning |
 |:---:|:---:|:---:|:---:|
-| `planted` | Integer | none | 1 planted, 0 natural |
+| `planted` | Integer | none | 1 planted, 0 natural origin |
 | `h` | Integer | yr | Horizon: years from the plot's starting visit to the later visit |
 | `o_surv` | Numeric | proportion | Observed survival: expansion-factor sum of starting trees still alive, over the starting sum |
 | `p_surv` | Numeric | proportion | Projected survival: projected stems over starting stems |
@@ -167,15 +167,15 @@ The tables below describe the files of November 11, 2026 in `out/` and `workbook
 | `site` | Text | none | Site class: `Excellent`, `Good`, `Marginal` or `Low Feasibility` |
 | `byi` | Integer | Mg ha⁻¹ | BYI of the site class: 450, 340, 230 or 120 |
 | `stems_ac` | Integer | trees ac⁻¹ | Starting density: 100, 200, 300 or 400 |
-| `sdimax_value` | Numeric | trees ha⁻¹ at 25.4 cm | SDImax used for the trajectory |
+| `sdimax_value` | Numeric | stems ha⁻¹ at 25.4 cm | SDImax used for the trajectory |
 | `age` | Integer | yr | 1 to 200; the starting list is age 1, so age is the projection year plus 1 |
 | `BA` | Numeric | m² ha⁻¹ | Basal area |
-| `TPH` | Numeric | trees ha⁻¹ | Stems |
+| `TPH` | Numeric | stems ha⁻¹ | Stems |
 | `QMD` | Numeric | cm | Quadratic mean diameter |
 | `HT` | Numeric | m | Basal-area-weighted mean height |
 | `VOL` | Numeric | m³ ha⁻¹ | Assumed volume, 0.40 × BA × HT; not a fitted volume |
 | `RD` | Numeric | none | Relative density, SDI over `sdimax_value` |
-| `SDI` | Numeric | trees ha⁻¹ at 25.4 cm | Stand density index |
+| `SDI` | Numeric | stems ha⁻¹ at 25.4 cm | Stand density index |
 | `BA_ft2ac` | Numeric | ft² ac⁻¹ | `BA` × 4.356 |
 | `QMD_in` | Numeric | in | `QMD` / 2.54 |
 | `TPA` | Numeric | trees ac⁻¹ | `TPH` / 2.471054 |
@@ -215,7 +215,7 @@ The tables below describe the files of November 11, 2026 in `out/` and `workbook
 | `site` | Text | none | Site class, as in Table H6 |
 | `byi` | Integer | Mg ha⁻¹ | BYI of the site class |
 | `stems_ac` | Integer | trees ac⁻¹ | Starting density |
-| `sdimax_value` | Numeric | trees ha⁻¹ at 25.4 cm | SDImax used for the trajectory |
+| `sdimax_value` | Numeric | stems ha⁻¹ at 25.4 cm | SDImax used for the trajectory |
 | `BA20`, `BA40`, `BA52`, `BA100`, `BA200` | Numeric | ft² ac⁻¹ | Basal area at ages 20, 40, 52, 100 and 200 |
 | `peakBA` | Numeric | ft² ac⁻¹ | Largest basal area over the 200 ages |
 | `peak_age` | Integer | yr | Age of `peakBA` |
@@ -225,7 +225,7 @@ The tables below describe the files of November 11, 2026 in `out/` and `workbook
 | `reineke` | Numeric | none | Slope of ln(trees ac⁻¹) on ln(QMD in inches) over the 200 ages of the trajectory |
 | `rises_to_peak` | Logical | none | TRUE when basal area never falls before its peak |
 | `rd_max` | Numeric | none | Largest relative density over the 200 ages |
-| `sdi_max` | Numeric | trees ha⁻¹ at 25.4 cm | Largest SDI over the 200 ages |
+| `sdi_max` | Numeric | stems ha⁻¹ at 25.4 cm | Largest SDI over the 200 ages |
 
 ### workbook/workbook_crossover_rdbyi.csv
 
