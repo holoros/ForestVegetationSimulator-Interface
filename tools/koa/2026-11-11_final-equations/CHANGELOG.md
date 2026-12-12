@@ -1,5 +1,9 @@
 # Changelog
 
+## Copy edit and parsimony of BYI, manuscripts v156 and v157 and supplements v147 and v148 (December 12, 2026, night; equations of 1.15.1 unchanged)
+
+No equation was refitted. Script 104 (`scripts/104_all_location_metrics.R`, PR 37) gives R² and RMSE of the Kona forest over all 582 locations from the out-of-fold predictions of the script 98 rerun (R² 0.22, 0.20 to 0.27 across placements), cited in supplement Section S2.2. Manuscript v156 and supplement v147 carry a verification pass, a referee read and a copy edit (10 tracked edits, none changing a number). Manuscript v157 and supplement v148 state that BYI enters E4r as one site coefficient: the nine alternatives that also enter as one term (measured and mapped height–diameter indices, the four growth indices, the shrunken basal area index, BYI mapped from forested plots only, and terrain alone, whose full-data lasso kept only TRI) all had higher held-out RMSE, and the three that combine terms use three coefficients (climate and soil, alone or with terrain, whose full-data lasso kept no terrain term) or 12 (BYI with terrain). The counts are the site coefficients printed per model in `logs/byialt/97.log`, `97b.log`, `97c.log` and `101.log`. Zenodo 1.15.7 (draft, DOI reserved) carries supplement v148 and a snapshot of this folder after PR 37.
+
 ## Two further site-term candidates, manuscript v155 and supplement v146 (December 12, 2026, late evening; equations of 1.15.1 unchanged)
 
 Added to the rule file before they ran (Addendum 2): BYI from forests trained on forested plots only (script 100, as script 80; script 101 fits E4r with it) and an empirical Bayes shrunken growth-plot BGI (script 97c). Neither met the rule (held-out RMSE +2.5% and +2.7% against BYI; intervals from script 103). Across the 12 alternatives, BYI had lower held-out RMSE than 11 overall and than all 12 on natural origin intervals.

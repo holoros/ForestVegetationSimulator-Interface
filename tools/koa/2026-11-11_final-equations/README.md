@@ -251,7 +251,7 @@ The scripts read model frames that are not on GitHub. The Zenodo record contains
 
 ## Supplement numbering
 
-Supplement v143 (manuscript v152) numbers its tables and figures in the order they are first cited. Supplements v144 to v146 (manuscripts v153 to v155) add Table S12, the comparison of site terms, so their Tables S13 to S22 are Tables S12 to S21 of v143. Earlier supplements, the Zenodo packages to 1.15.6, `CHANGELOG.md` and `notes/` use the old numbers. Old to new: Tables S6 to S7, S7 to S6, S9 to S13, S10 to S14, S11 to S15, S12 to S16, S13 to S19, S14 to S11, S15 to S10, S16 to S9, S18 to S12, S19 to S20, S20 to S21 and S21 to S18 (S1 to S5, S8 and S17 keep their numbers); Figs. S1 to S2 and S2 to S1 (S3 keeps its number).
+Supplement v143 (manuscript v152) numbers its tables and figures in the order they are first cited. Supplements v144 to v148 (manuscripts v153 to v157) add Table S12, the comparison of site terms, so their Tables S13 to S22 are Tables S12 to S21 of v143. Earlier supplements, the Zenodo packages to 1.15.6, `CHANGELOG.md` and `notes/` use the old numbers. Old to new: Tables S6 to S7, S7 to S6, S9 to S13, S10 to S14, S11 to S15, S12 to S16, S13 to S19, S14 to S11, S15 to S10, S16 to S9, S18 to S12, S19 to S20, S20 to S21 and S21 to S18 (S1 to S5, S8 and S17 keep their numbers); Figs. S1 to S2 and S2 to S1 (S3 keeps its number).
 
 ## File manifest
 
