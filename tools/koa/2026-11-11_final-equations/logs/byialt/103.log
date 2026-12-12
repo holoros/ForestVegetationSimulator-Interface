@@ -1,0 +1,19 @@
+A all intervals, forest-only BYI : installations 60 (majority natural origin 28 ), resampled within origin stratum
+B later intervals, shrunken BGI : installations 37 (majority natural origin 5 ), resampled within origin stratum
+                               part   model  rmse                 pct
+                             <char>  <char> <num>              <char>
+1: A all intervals, forest-only BYI     byi 1.139 +0.0 (+0.0 to +0.0)
+2: A all intervals, forest-only BYI   byi_o 1.143 +0.4 (-0.1 to +0.8)
+3: A all intervals, forest-only BYI byifo_o 1.168 +2.5 (-4.2 to +8.3)
+4:  B later intervals, shrunken BGI     byi 1.118 +0.0 (+0.0 to +0.0)
+5:  B later intervals, shrunken BGI     bgi 1.149 +2.7 (-0.9 to +6.0)
+6:  B later intervals, shrunken BGI   bgi_s 1.149 +2.7 (-1.2 to +6.3)
+                    nat                  pl p_rule
+                 <char>              <char>  <num>
+1:  +0.0 (+0.0 to +0.0) +0.0 (+0.0 to +0.0)     NA
+2:  -0.1 (-0.9 to +0.4) +0.4 (-0.1 to +0.8)  0.000
+3: +7.5 (-0.6 to +20.8) +2.3 (-4.5 to +8.5)  0.009
+4:  +0.0 (+0.0 to +0.0) +0.0 (+0.0 to +0.0)     NA
+5: +5.0 (-5.0 to +14.5) +2.7 (-1.0 to +6.1)  0.002
+6: +5.6 (-3.9 to +15.4) +2.7 (-1.3 to +6.3)  0.002
+DONE

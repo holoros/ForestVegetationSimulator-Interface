@@ -11,3 +11,8 @@ map98_oof, map97a_oof) and write results under ci/. All four result tables were 
 intervals (2,000 resamples, installations resampled within their majority-origin stratum) for held-out RMSE and its % change against BYI, the share of
 resamples meeting the adoption rule, and 20 km block bootstrap intervals (200 per block placement, pooled over 10 placements) for the map metrics.
 The intervals were not part of the rule written beforehand and do not change it; they are reported beside it.
+
+## Addendum 2 runs (12 Dec 2026, late evening)
+100_byi_forestonly.R (BYI from forests trained on forested plots only, script 80 logic; keyed output in ~/restricted), 101_growth_forestonly.R (Eq. 5 with
+that BYI, as script 97), 97c_growth_intercept_shrunk.R (empirical Bayes shrunken growth-plot BGI, as script 97b), 103_ci_addendum2.R (intervals as script 99).
+Neither candidate met the rule.

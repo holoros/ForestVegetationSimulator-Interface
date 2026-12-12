@@ -1,0 +1,14 @@
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+E4r, convergence 0  delta 0.44 ; largest change from the script 20 refit 0.000371 
+      b0       ls        s      xrd     lbyi       pl 
+-3.33597  0.25691 -0.02841 -2.19045  0.51596  1.31258 
+remeasured plots 50 (natural 5 ) ; index intervals 1113 ; scored intervals 3857 (natural 538 ) ; plots with first-interval dH100 49 ; median dH100 1.61 m/yr
+Index: <model>
+    model     rmse  rmse_nat  rmse_pl       bias coef_median   pct pct_nat pct_pl  adopt
+   <char>    <num>     <num>    <num>      <num>       <num> <num>   <num>  <num> <lgcl>
+1:    byi 1.118018 0.4118771 1.193767 0.03852069   0.4568667  0.00    0.00   0.00  FALSE
+2:    bgi 1.148616 0.4325770 1.225905 0.06266661   0.1954840  2.74    5.03   2.69  FALSE
+3:  bgi_s 1.148590 0.4351131 1.225731 0.06394896   0.2099012  2.73    5.64   2.68  FALSE
+DONE
