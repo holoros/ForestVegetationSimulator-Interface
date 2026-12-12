@@ -90,3 +90,13 @@ Observed annual diameter increments below zero (347 of 5,396 frame intervals) ma
 growth-plot BGI (Part B). Both now use ln((max(obs, 0) + 0.01)/(max(pred, 0) + 0.01)). Completed results before the failure (byi 1.1391, byi_o, none_o, cs)
 were not used to change anything; the whole script is rerun.
 Deviation 1 logged: 2026-12-12 16:44:41 AST
+
+## Addendum 2 (12 Dec 2026 evening, before either analysis was run; red team recommendations, Aaron "resolve all open items")
+Two further candidates, held to the same rule against byi on the same rows, with the paired installation bootstrap intervals of script 99.
+- byifo_o (Part A): ln BYI from Kona and statewide forests trained on forested plots only (no zero locations), same predictors, settings and assignment
+  as the forests of record (script 80 logic, deduplicated Eq. 1 frame; out-of-bag predictions at FIA growth plots that are training plots), origin SDImax.
+  Compared with byi and with byi_o (same SDImax). Question: does the growth effect hold with a map that ranks forested plots better.
+- bgi_s (Part B): the growth-plot BGI shrunk toward zero by empirical Bayes: plot mean m_i of the first-interval log ratios, n_i trees, within-plot variance
+  s2 pooled over training plots, between-plot variance tau2 = max(var(m_i over training plots) - mean(s2/n_i), 1e-4); shrunken index = m_i * tau2/(tau2 + s2/n_i).
+Frozen before running.
+Addendum 2 frozen: 2026-12-12 18:16:48 AST

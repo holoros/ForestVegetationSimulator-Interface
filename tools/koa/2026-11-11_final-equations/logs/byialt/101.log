@@ -1,0 +1,18 @@
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+E4r, convergence 0  delta 0.44 ; largest change from the script 20 refit 0.000371 
+      b0       ls        s      xrd     lbyi       pl 
+-3.33597  0.25691 -0.02841 -2.19045  0.51596  1.31258 
+intervals 5111 plots 94 installations 60 ; natural 1090 planted 4021 
+BYI_fo: plots missing or <= 0: 0 ; Spearman with BYI over plots 0.56
+byi       site coefficients 0.515 ; in-sample weighted SSE 6839.9 ; held-out RMSE 1.1391 (natural 0.4583, planted 1.2618) bias 0.0251 (natural -0.0261, planted 0.0390) ; by source DOFAW 0.398, FIA 0.505, KMR PSP 1.688, PSP 1.243
+byi_o     site coefficients 0.636 ; in-sample weighted SSE 6914.6 ; held-out RMSE 1.1431 (natural 0.4577, planted 1.2665) bias 0.0218 (natural -0.0285, planted 0.0354) ; by source DOFAW 0.404, FIA 0.506, KMR PSP 1.717, PSP 1.245
+byifo_o   site coefficients -0.301 ; in-sample weighted SSE 8647.7 ; held-out RMSE 1.1676 (natural 0.4927, planted 1.2912) bias 0.0874 (natural -0.0380, planted 0.1214) ; by source DOFAW 0.595, FIA 0.495, KMR PSP 1.201, PSP 1.297
+Index: <model>
+     model     rmse  rmse_nat  rmse_pl       bias   pct pct_nat pct_pl  adopt
+    <char>    <num>     <num>    <num>      <num> <num>   <num>  <num> <lgcl>
+1:     byi 1.139054 0.4583335 1.261827 0.02508395  0.00    0.00   0.00  FALSE
+2:   byi_o 1.143098 0.4576878 1.266529 0.02179327  0.35   -0.14   0.37  FALSE
+3: byifo_o 1.167636 0.4926614 1.291185 0.08742536  2.51    7.49   2.33  FALSE
+DONE

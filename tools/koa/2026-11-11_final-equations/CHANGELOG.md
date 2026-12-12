@@ -1,5 +1,9 @@
 # Changelog
 
+## Two further site-term candidates, manuscript v155 and supplement v146 (December 12, 2026, late evening; equations of 1.15.1 unchanged)
+
+Added to the rule file before they ran (Addendum 2): BYI from forests trained on forested plots only (script 100, as script 80; script 101 fits E4r with it) and an empirical Bayes shrunken growth-plot BGI (script 97c). Neither met the rule (held-out RMSE +2.5% and +2.7% against BYI; intervals from script 103). Across the 12 alternatives, BYI had lower held-out RMSE than 11 overall and than all 12 on natural origin intervals.
+
 ## Intervals for the comparison of site terms, manuscript v154 and supplement v145 (December 12, 2026, evening; equations of 1.15.1 unchanged)
 
 Scripts 97a, 97, 97b and 98 were rerun with one change, keeping their held-out predictions on the server; all four result tables were identical to the first run. Script 99 adds paired installation bootstrap 95% intervals (2,000 resamples within the majority origin of each installation) for held-out RMSE and its change against BYI, and 20 km block bootstrap intervals for the map metrics (`out/byialt/99_growth_ci.csv`, `out/byialt/99_map_ci.csv`). Most intervals include zero, including removing BYI (+2.1%, -4.2 to +7.6%); no alternative met the rule in more than 3% of resamples. The rule written before the fits is unchanged and the intervals are reported beside it.
