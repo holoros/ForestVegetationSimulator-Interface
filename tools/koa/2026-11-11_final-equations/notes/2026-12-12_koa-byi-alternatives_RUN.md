@@ -16,3 +16,6 @@ The intervals were not part of the rule written beforehand and do not change it;
 100_byi_forestonly.R (BYI from forests trained on forested plots only, script 80 logic; keyed output in ~/restricted), 101_growth_forestonly.R (Eq. 5 with
 that BYI, as script 97), 97c_growth_intercept_shrunk.R (empirical Bayes shrunken growth-plot BGI, as script 97b), 103_ci_addendum2.R (intervals as script 99).
 Neither candidate met the rule.
+
+## Script 104 (12 Dec 2026, night)
+104_all_location_metrics.R gives R2 and RMSE over all 582 locations from the out-of-fold predictions of the script 98 rerun (cited in supplement v147 Section S2.2 and Table S6).

@@ -1,0 +1,7 @@
+                            tag     n    r2_all    r2_min    r2_max rmse_all
+                         <char> <int>     <num>     <num>     <num>    <num>
+1:              Kona with zeros   582 0.2157312 0.1975604 0.2691986 191.1654
+2:      Kona+terrain with zeros   582 0.2166145 0.2018844 0.2347629 191.0687
+3:         statewide with zeros   581 0.2093881 0.1907130 0.2414453 184.9185
+4: statewide+terrain with zeros   581 0.2210530 0.2035140 0.2468151 183.5553
+DONE
