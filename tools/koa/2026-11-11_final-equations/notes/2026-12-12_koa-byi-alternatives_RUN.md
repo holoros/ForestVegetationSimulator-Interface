@@ -3,3 +3,11 @@ Order: 97a_alt_indices.R -> 97_alt_growth_test.R, 97b_growth_intercept.R, 98_byi
 97 and 97b inherit setwd("~/jobs/koa_1150_20261121") from the 22t setup; their result CSVs were written there in the run of record and moved here
 unchanged; the scripts now write here directly (path edit only, after the run). PREREG.md was frozen before fitting (Addendum 1 and Deviation 1 logged in it).
 Keyed index file: ~/restricted/koa_byialt_20261212/ (never deposited).
+
+## Intervals (12 Dec 2026, evening; Aaron asked for confidence intervals on the held-out comparison)
+Scripts 97a, 97, 97b and 98 were rerun from ci/ with two non-numerical edits: they now keep their held-out predictions in ~/restricted (pred97, pred97b,
+map98_oof, map97a_oof) and write results under ci/. All four result tables were byte-identical to the run of record (97, 97b by the first nine columns,
+98 and 97a whole), so the scripts here are the rerun versions and the logs are the rerun logs. 99_ci_bootstrap.R then gives paired installation bootstrap
+intervals (2,000 resamples, installations resampled within their majority-origin stratum) for held-out RMSE and its % change against BYI, the share of
+resamples meeting the adoption rule, and 20 km block bootstrap intervals (200 per block placement, pooled over 10 placements) for the map metrics.
+The intervals were not part of the rule written beforehand and do not change it; they are reported beside it.
