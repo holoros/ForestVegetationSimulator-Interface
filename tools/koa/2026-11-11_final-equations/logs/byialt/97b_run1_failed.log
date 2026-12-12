@@ -1,0 +1,13 @@
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+E4r, convergence 0  delta 0.44 ; largest change from the script 20 refit 0.000371 
+      b0       ls        s      xrd     lbyi       pl 
+-3.33597  0.25691 -0.02841 -2.19045  0.51596  1.31258 
+remeasured plots 50 (natural 5 ) ; index intervals 1113 ; scored intervals 3857 (natural 538 ) ; plots with first-interval dH100 49 ; median dH100 1.61 m/yr
+Error in rbindlist(parallel::mclapply(sort(unique(D2$fold_s)), function(k) { : 
+  Item 1 of input is not a data.frame, data.table or list
+In addition: Warning message:
+In parallel::mclapply(sort(unique(D2$fold_s)), function(k) { :
+  all scheduled cores encountered errors in user code
+Execution halted

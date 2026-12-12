@@ -1,0 +1,21 @@
+(1) S1: (Intercept) 5.9368; lbyi 0.2167; planted -0.5728 ; plots 305 
+residual of ln(plot SDImax) about S1: sd 0.507 ; weighted sd 0.46 ; 10th, 50th, 90th percentile natural: -0.894 -0.439 0.367  planted: -0.71 -0.132 0.401 
+diameter increment frame: rows 5114 ; dropped for a PSP removal year strictly inside the interval: 0 
+E4r, convergence 0  delta 0.44 ; largest change from the script 20 refit 0.000371 
+      b0       ls        s      xrd     lbyi       pl 
+-3.33597  0.25691 -0.02841 -2.19045  0.51596  1.31258 
+intervals 5111 plots 94 installations 60 ; natural 1090 planted 4021 
+hdi_m: plots missing or <= 0: 0 ; Spearman with BYI over plots 0.14
+hdi_map: plots missing or <= 0: 0 ; Spearman with BYI over plots 0.39
+bgi_map: plots missing or <= 0: 0 ; Spearman with BYI over plots 0.07
+dhgi_map: plots missing or <= 0: 0 ; Spearman with BYI over plots -0.33
+byi       site coefficients 0.515 ; in-sample weighted SSE 6839.9 ; held-out RMSE 1.1391 (natural 0.4583, planted 1.2618) bias 0.0251 (natural -0.0261, planted 0.0390) ; by source DOFAW 0.398, FIA 0.505, KMR PSP 1.688, PSP 1.243
+byi_o     site coefficients 0.636 ; in-sample weighted SSE 6914.6 ; held-out RMSE 1.1431 (natural 0.4577, planted 1.2665) bias 0.0218 (natural -0.0285, planted 0.0354) ; by source DOFAW 0.404, FIA 0.506, KMR PSP 1.717, PSP 1.245
+none_o    site coefficients  ; in-sample weighted SSE 8714.3 ; held-out RMSE 1.1626 (natural 0.4758, planted 1.2871) bias 0.1173 (natural -0.0228, planted 0.1552) ; by source DOFAW 0.573, FIA 0.499, KMR PSP 1.233, PSP 1.291
+cs        site coefficients -0.294 -0.956 0.807 ; in-sample weighted SSE 6854.3 ; held-out RMSE 1.1579 (natural 0.4848, planted 1.2808) bias -0.0040 (natural -0.0567, planted 0.0103) ; by source DOFAW 0.656, FIA 0.531, KMR PSP 1.561, PSP 1.247
+Error in if (nulldev == 0) stop("y is constant; gaussian glmnet fails at standardization step") : 
+  missing value where TRUE/FALSE needed
+Calls: rbindlist ... lasso_sel -> cv.glmnet -> cv.glmnet.raw -> glmnet -> elnet
+In addition: Warning message:
+In log((ob + 0.01)/(pmax(pr, 0) + 0.01)) : NaNs produced
+Execution halted
