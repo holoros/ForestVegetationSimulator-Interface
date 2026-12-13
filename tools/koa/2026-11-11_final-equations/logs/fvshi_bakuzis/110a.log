@@ -1,0 +1,12 @@
+bootstrap rows: 1984 ; S1 residual sd (ln scale): 0.512 ; sigma 1.0478  tau 0.3749  delta 0.4298  phi 0.0288 
+ingrowth bootstrap rows: 1723 
+J1: 2.59719 0.08559 -3.44519 0.15806 -0.87172 1.3422 -3.08707 0.07579 
+   planted      p05      p10      p50      p90      p95
+     <int>    <num>    <num>    <num>    <num>    <num>
+1:       1 104.7666 116.4912 159.3568 307.6297 341.6357
+2:       0 144.4830 170.0050 317.0024 399.5312 408.7108
+   planted trees stems_ha       qmd ht_missing
+     <int> <int>    <num>     <num>      <int>
+1:       0    85  2108.00 13.189972          0
+2:       1    37  1833.72  7.754807          0
+done 110a

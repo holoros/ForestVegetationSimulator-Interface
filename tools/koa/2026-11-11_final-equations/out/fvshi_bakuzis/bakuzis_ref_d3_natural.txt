@@ -1,0 +1,30 @@
+================================================================
+BAKUZIS ASSESSMENT:out/check/traj_ref_d3_natural.csv
+================================================================
+
+[1/3 Monotonicity] HT increasing, TPH decreasing with age:
+  all site 144.5: HT_up=TRUE TPH_down=TRUE
+  all site 170: HT_up=TRUE TPH_down=TRUE
+  all site 317: HT_up=TRUE TPH_down=TRUE
+  all site 399.5: HT_up=TRUE TPH_down=TRUE
+  all site 408.7: HT_up=TRUE TPH_down=TRUE
+
+[1/7 Site ordering] HT and VOL ordered by site at each age:
+  all: HT inversions=0/41  VOL inversions=0/41
+
+[4 Reineke] log(TPH)~log(QMD) self-thinning slope (target ~ -1.605).
+  Median age step 5 yr; self-thinning screen QMD advance > 0.1 cm yr-1, i.e. > 0.5 cm per step.
+  all site 144.5: slope=-2.14 on 41 of 41 points OK
+  all site 170: slope=-2.12 on 41 of 41 points OK
+  all site 317: slope=-2.08 on 41 of 41 points OK
+  all site 399.5: slope=-2.08 on 41 of 41 points OK
+  all site 408.7: slope=-2.08 on 41 of 41 points OK
+
+[8 Eichhorn] volume-height site independence (CV of VOL across sites at matched HT):
+  all: mean CV=16.6% FLAG (site-dependent V-H)
+
+================================================================
+FLAGS: 1   [Reineke: 5 trajectories evaluated, 0 not evaluated, 0 flagged; age step 5 yr]
+  - Eichhorn: V-H site-dependent CV 17% (all)
+================================================================
+Interpret with references/bakuzis-method.md: map each flag to the responsible submodel and a refinement.

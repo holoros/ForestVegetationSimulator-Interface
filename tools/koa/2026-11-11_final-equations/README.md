@@ -2,7 +2,7 @@
 
 ## Status
 
-Version 1.15.1 is the equation system of record. Zenodo package 1.15.6 has version DOI [10.5281/zenodo.24745918](https://doi.org/10.5281/zenodo.24745918); the concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). The coefficients are unchanged from 1.15.1. FVS-HI carries them in `fvsOL/inst/extdata/HiGy.R` version 0.5.2, except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v152 with supplement v143 (December 12, 2026), which cite package 1.15.6; supplement v143 renumbered its tables and figures (see Supplement numbering below). The manuscript's data statement points to this folder on the `ClaudeDevelopment` branch.
+Version 1.15.1 is the equation system of record; its coefficients have not changed since November 22, 2026. Zenodo package 1.15.7 has version DOI [10.5281/zenodo.24748734](https://doi.org/10.5281/zenodo.24748734); package 1.15.8 is staged with reserved DOI 10.5281/zenodo.25140949 and adds the map of the adjusted BYI (`BYI_1151.tif`, scripts 105 to 107). The concept DOI is [10.5281/zenodo.21081014](https://doi.org/10.5281/zenodo.21081014). FVS-HI carries the coefficients in `fvsOL/inst/extdata/HiGy.R`, development version 0.4.0-1151 (version tag `HiGyV0.4.0-1151`; the same code as the earlier 0.5.2 tag), except for the optional ingrowth scenario, which it does not implement. The current manuscript revision is v158 with supplement v149 (December 12, 2026), which cite package 1.15.8 and report every fitted parameter with its standard error and every data summary with its SD, range and n (scripts 108 and 109). The manuscript's data statement points to this folder on the `ClaudeDevelopment` branch.
 
 Two files are the model: `koa_rdbyi_equations.csv`, which holds every coefficient with its plot-cluster bootstrap interval, and `koa_step_rdbyi.R`, a base-R reference implementation that reads the CSV and projects a koa tree list in annual steps. Nothing in the code is hard-coded except unit constants and three numerical guards.
 
@@ -59,12 +59,14 @@ print(out_local)
 
 ## Running koa in FVS-HI
 
-`fvsOL/inst/extdata/HiGy.R` (version tag `HiGyV0.5.2`) carries S1, E2, E3e, E4r, E5 and E6r with the parameters of `koa_rdbyi_equations.csv`; it has no ingrowth; its changelog is `fvsOL/inst/extdata/HiGyChangeLog.md`. `customRun_fvsRunHi.R` in the same folder runs it.
+`fvsOL/inst/extdata/HiGy.R` (version tag `HiGyV0.4.0-1151`) carries S1, E2, E3e, E4r, E5 and E6r with the parameters of `koa_rdbyi_equations.csv`; it has no ingrowth; its changelog is `fvsOL/inst/extdata/HiGyChangeLog.md`. `customRun_fvsRunHi.R` in the same folder runs it.
 
 Every stand needs two extra columns in `FVS_StandInit`: `BYI` (Mg ha⁻¹, on the scale above) and `STDORGCD` (1 planted, 0 natural origin). `fvs/HiByi.kcp` queries both into Event Monitor variables. Its keywords must sit inside each stand of the keyfile, which is how FVS-Online inserts an attached kcp. An `AddFile` record that points to the kcp does not load it, and the stands then run without growth. When the Event Monitor has not yet computed BYI at stop point 1, `customRun_fvsRunHi.R` reads BYI and STDORGCD from `FVS_StandInit` directly.
 
-`fvs/build_fvs_db_142.R` builds the 1.15.1 input database (one stand per plot measurement, live koa with DBH above zero, imperial units, no coordinates). A height recorded below breast height (1.37 m) for a tree with DBH is written as missing, 77 records in 7 stands, so HiGy imputes it from E2. This is the rule the system of record applies to every starting list, and it keeps HiGy's `ht < 1.3716` rule, which gives such a tree no diameter growth, from freezing trees that the reference grows. The recorded heights stay in the inventory SQLite. Under HiGy 0.5.2 all nine Hawaii test stands then match `koa_step_rdbyi.R` to 10⁻⁶ in basal area, stems and diameter; heights of the 14 small trees of PSP_202_2 differ by up to 4.7% at year 5 and by less than 1% from year 30. All 310 first-measurement stands run 50 years.
+`fvs/build_fvs_db_142.R` builds the 1.15.1 input database (one stand per plot measurement, live koa with DBH above zero, imperial units, no coordinates). A height recorded below breast height (1.37 m) for a tree with DBH is written as missing, 77 records in 7 stands, so HiGy imputes it from E2. This is the rule the system of record applies to every starting list, and it keeps HiGy's `ht < 1.3716` rule, which gives such a tree no diameter growth, from freezing trees that the reference grows. The recorded heights stay in the inventory SQLite. Under HiGy 0.4.0-1151 all nine Hawaii test stands then match `koa_step_rdbyi.R` to 10⁻⁶ in basal area, stems and diameter; heights of the 14 small trees of PSP_202_2 differ by up to 4.7% at year 5 and by less than 1% from year 30. All 310 first-measurement stands run 50 years.
 
+
+The FVS-HI input database itself is left to the FVS-HI maintainers; `build_fvs_db_142.R` documents the test database used here. A Bakuzis assessment of FVS-HI with HiGy 0.4.0-1151 (40 stands, 200 years; `notes/2026-12-12_fvshi-bakuzis-assessment_RUN.md`) found FVS-HI equal to the R reference to 3.1 × 10⁻⁶ in basal area at every age; height and volume stay ordered by site and no run exceeds the observed 99.9th percentile of basal area or SDI. Beyond 100 years stands fall below their limiting line (self-thinning slope −2.4 to −2.6 from age 50 to 200) because FVS-HI has no ingrowth, so projections past 100 years are outside the domain of use.
 ## Inputs, outputs and units
 
 **Table 1.** Arguments of `koa_step()` and `koa_project()` and columns of the data frame returned by `koa_project()`. Tree-level arguments are vectors of equal length with one element per tree record; stand-level arguments are single values.
@@ -251,7 +253,7 @@ The scripts read model frames that are not on GitHub. The Zenodo record contains
 
 ## Supplement numbering
 
-Supplement v143 (manuscript v152) numbers its tables and figures in the order they are first cited. Supplements v144 to v148 (manuscripts v153 to v157) add Table S12, the comparison of site terms, so their Tables S13 to S22 are Tables S12 to S21 of v143. Earlier supplements, the Zenodo packages to 1.15.6, `CHANGELOG.md` and `notes/` use the old numbers. Old to new: Tables S6 to S7, S7 to S6, S9 to S13, S10 to S14, S11 to S15, S12 to S16, S13 to S19, S14 to S11, S15 to S10, S16 to S9, S18 to S12, S19 to S20, S20 to S21 and S21 to S18 (S1 to S5, S8 and S17 keep their numbers); Figs. S1 to S2 and S2 to S1 (S3 keeps its number).
+Supplement v143 (manuscript v152) numbers its tables and figures in the order they are first cited. Supplements v144 to v149 (manuscripts v153 to v158) add Table S12, the comparison of site terms, so their Tables S13 to S22 are Tables S12 to S21 of v143. Earlier supplements, the Zenodo packages to 1.15.6, `CHANGELOG.md` and `notes/` use the old numbers. Old to new: Tables S6 to S7, S7 to S6, S9 to S13, S10 to S14, S11 to S15, S12 to S16, S13 to S19, S14 to S11, S15 to S10, S16 to S9, S18 to S12, S19 to S20, S20 to S21 and S21 to S18 (S1 to S5, S8 and S17 keep their numbers); Figs. S1 to S2 and S2 to S1 (S3 keeps its number).
 
 ## File manifest
 
@@ -265,7 +267,7 @@ Supplement v143 (manuscript v152) numbers its tables and figures in the order th
 | `DATA_DICTIONARY.md` | Column type, unit and meaning for every data file |
 | `koa_step_rdbyi.R` | Reference implementation in base R |
 | `koa_rdbyi_equations.csv` | Coefficients with plot-cluster bootstrap standard errors and 95% intervals |
-| `fvs/HiByi.kcp`, `fvs/build_fvs_db_142.R`, `fvs/patch_higy_142.py` | FVS-HI keyword component, input database builder and the HiGy 0.5.2 parameter patch |
+| `fvs/HiByi.kcp`, `fvs/build_fvs_db_142.R`, `fvs/patch_higy_142.py` | FVS-HI keyword component, input database builder and the HiGy parameter patch (HiGy now tagged 0.4.0-1151) |
 | `scripts/`, `logs/142/` | Scripts and their 1.15.1 logs |
 | `out/v142/scenarios_long_j1.csv` | Point projections and 90% Monte Carlo bands for six scenarios to 100 years (manuscript Table 4) |
 | `out/v142/ingrowth_bracket_j1.csv` | Natural origin scenarios with no ingrowth, the QMD form and a constant rate |
@@ -276,6 +278,10 @@ Supplement v143 (manuscript v152) numbers its tables and figures in the order th
 | `scripts/91_fig4_primary_v150.R` to `scripts/94_fig4_grid_v151.R`, `logs/142/91_fig4_primary.log` to `logs/142/94_fig4_grid.log` | Benchmark figure of the manuscript (Fig. 4): primary benchmark, SDI, volume and biomass, and the 4 × 4 grid by origin |
 | `scripts/95_fig4_grid_v152.R`, `scripts/96_fig3_v152.R`, `logs/142/95_fig4_grid_v152.log`, `logs/142/96_fig3_v152.log` | Figs. 4 and 3 of manuscript v152, redrawn with the SDI unit written as stems ha⁻¹ |
 | `2026-12-12_koa-byi-alternatives_PREREG.md`, `notes/2026-12-12_koa-byi-alternatives_RUN.md`, `scripts/97a_alt_indices.R`, `scripts/97_alt_growth_test.R`, `scripts/97b_growth_intercept.R`, `scripts/98_byi_map_terrain.R`, `scripts/99_ci_bootstrap.R`, `scripts/100_byi_forestonly.R`, `scripts/101_growth_forestonly.R`, `scripts/97c_growth_intercept_shrunk.R`, `scripts/103_ci_addendum2.R`, `logs/byialt/`, `out/byialt/` | Comparison of BYI with alternative site terms, with paired bootstrap intervals (script 99) (firebreather job koa_byialt_20261212; rule written before the fits): supplement v144 Sections S2.2 and S3.3 and Table S12. The two `*_run1_failed.log` files record the first run, stopped by negative increments in a log (Deviation 1 of the rule file) |
+| `scripts/105_byi_map_forests.R`, `scripts/106_byi_map.R`, `scripts/107_byi_map_checks.R`, `scripts/107b_byi_map_stress.R`, `scripts/107c_byi_coordinate_check.R`, `logs/byimap/`, `out/byimap/`, `notes/2026-12-12_koa-byi-map_RUN.md` | Map of the adjusted BYI used by the growth equations (`BYI_1151.tif`, Zenodo 1.15.8; firebreather job koa_byimap_20261212): supplement v149 Section S2.2 |
+| `scripts/108_se_extra.R`, `scripts/109_data_summary.R`, `logs/se/`, `out/se/109_data_summary.csv` | Standard errors for the parameters quoted outside Table 2 and the raw data summaries (mean, SD, range, n) of Table 1 and Table S2 |
+| `scripts/110a_fvshi_lists.R`, `scripts/110b_fvshi_build.py`, `scripts/110c_fvshi_reference.R`, `scripts/110d_fvshi_assess.R`, `scripts/110e_fvshi_check.sh`, `scripts/110f_fvshi_reineke_late.R`, `logs/fvshi_bakuzis/`, `out/fvshi_bakuzis/`, `notes/2026-12-12_fvshi-bakuzis-assessment_RUN.md` | Bakuzis assessment of FVS-HI with HiGy 0.4.0-1151 (40 stands, 200 years, 5-year cycles) against the R reference |
+| `inventory/2026-11-20_koa-inventory-build_SCRIPT.py`, `inventory/2026-11-22_koa-inventory-site-table_SCRIPT.py`, `inventory/2026-12-12_koa-inventory-ben-fixes_SCRIPT.py` | Builders of the remeasurement inventory SQLite; the December 12 script drops FIA records, adds plot coordinates and BAF fields |
 | `Fig3_equations.png` | Manuscript Fig. 3 as in v152 (script 96) |
 | `Fig5_projections.png` | Manuscript Fig. 5 as built for v142 |
 | `Fig4_benchmark.png` | Manuscript Fig. 4 as in v152 (script 95): SDI, height, volume and biomass, observed against projected and error by horizon, natural origin and planted |
@@ -284,11 +290,11 @@ Supplement v143 (manuscript v152) numbers its tables and figures in the order th
 
 ## How to cite
 
-Weiskittel, A.R., Sprecher, I., Gottesman, A., Rice, B., 2026. Acacia koa individual-tree growth and yield data and prediction functions (Hawaii, 1949–2025). Version 1.15.7. Zenodo. https://doi.org/10.5281/zenodo.24748734
+Weiskittel, A.R., Sprecher, I., Gottesman, A., Rice, B., 2026. Acacia koa individual-tree growth and yield data and prediction functions (Hawaii, 1949–2025). Version 1.15.8. Zenodo. https://doi.org/10.5281/zenodo.25140949
 
-Version 1.15.7 (published December 12, 2026) adds the comparison of site terms and carries supplement v148 and a snapshot of this folder at commit 9309113. Version 1.15.6 (https://doi.org/10.5281/zenodo.24745918) is the version before it.
+Version 1.15.8 (staged; its DOI resolves once published) adds `BYI_1151.tif`, supplement v149 and a snapshot of this folder. Version 1.15.7 (published December 12, 2026, https://doi.org/10.5281/zenodo.24748734) adds the comparison of site terms and carries supplement v148. Version 1.15.6 (https://doi.org/10.5281/zenodo.24745918) is the version before it.
 
-Versions 1.15.2 to 1.15.7 carry the 1.15.1 equations with updated documentation, supplements and figures. Earlier versions include 1.15.1 (https://doi.org/10.5281/zenodo.24432587) and 1.15.0 (https://doi.org/10.5281/zenodo.24425094). The concept DOI for all versions is 10.5281/zenodo.21081014.
+Versions 1.15.2 to 1.15.8 carry the 1.15.1 equations with updated documentation, supplements and figures. Earlier versions include 1.15.1 (https://doi.org/10.5281/zenodo.24432587) and 1.15.0 (https://doi.org/10.5281/zenodo.24425094). The concept DOI for all versions is 10.5281/zenodo.21081014.
 
 ## Licence and contact
 

@@ -1,0 +1,19 @@
+22:02:12 route 1 shape k 0.0266 p 2.065; rows 1838 plots 339 
+22:02:13 GATE G2: C0r vs archived plot index n 339 Pearson r 0.9686 Spearman 0.9349 median ratio 0.902 -> FAIL 
+22:02:13 G2 below 0.975 after dedup, as in 80_byi_oob.R; continuing 
+22:02:13 plot visits 564: no live tally 0, RD < 0.01 7 (floored to 0.01); Eq. 1 rows floored 7 of 1838; RD_ref (median plot RD, 339 plots) 0.4277 
+22:02:18 C1: gamma 0.6967 logLik -7921.89 (C0r -8137.96; LR 432.14); A fixed 308.4 (C0r 407.0); gamma at bound: FALSE 
+22:02:18 C2: ln C0r ~ ln RDplot slope 0.2075 (SE 0.0147) R2 0.372, n 339 
+   n_plots                        value     rho_SDI     rho_RD rho_C0arch
+     <int>                       <char>       <num>      <num>      <num>
+1:     339 C0 (archived Schmoldt index)  0.53305662  0.5359927  1.0000000
+2:     339                          C0r  0.71813158  0.7114819  0.9348958
+3:     339                           C1 -0.08632123 -0.1108049  0.5262135
+4:     339                           C2  0.14400014  0.1322662  0.8205862
+22:02:35 Kona predictors: PTYPE,rain,aws050wta,WHC50,temp,GEO_YR,Kona30mDEM,aws025wta,WHC25,KonaSKF | statewide: rain,temp,aws025wta,aws050wta,aws0100wta,aws0150wta,WHC100,WHC150,WHC25,WHC50,AWS100 
+Warning message:
+In logLik.reStruct(object, conLin) :
+  Singular precision matrix in level -1, block 1
+dup rows removed 474 | Kona n 582 OOB R2 0.261 | statewide n 581 OOB R2 0.268 
+reproduction at 124 non-FIA growth plots: max |diff| 5.12e-13 
+done 01
