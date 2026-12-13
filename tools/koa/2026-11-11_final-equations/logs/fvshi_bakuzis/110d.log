@@ -1,0 +1,33 @@
+FVS-HI stands 40 of 40 | rows 1640 | ages 0 to 200 
+
+parity, FVS-HI against the R reference, relative difference by horizon:
+     horizon     n  TPH_med  TPH_max   BA_med   BA_max  QMD_max   HT_max
+      <fctr> <int>    <num>    <num>    <num>    <num>    <num>    <num>
+1:   (-1,10]   120 5.94e-08 9.42e-07 2.81e-06 3.12e-06 3.86e-07 4.79e-08
+2:   (10,50]   320 2.01e-07 7.28e-07 2.95e-06 3.09e-06 3.23e-07 3.41e-08
+3:  (50,100]   400 1.70e-07 4.72e-07 2.89e-06 3.13e-06 2.78e-07 4.62e-08
+4: (100,200]   800 1.41e-07 4.14e-07 2.83e-06 3.14e-06 3.05e-07 6.60e-08
+
+observed plot visits: BA 99th and 99.9th pct 98.8 151.3 | SDI 1676 2044 
+fvs : runs whose peak BA exceeds the observed 99.9th pct 0 of 40 | peak SDI above 99.9th pct 0 
+ref : runs whose peak BA exceeds the observed 99.9th pct 0 of 40 | peak SDI above 99.9th pct 0 
+
+FVS-HI site ordering, share of origin x density x age cells that hold:
+   planted    HT   QMD    BA   VOL
+     <int> <num> <num> <num> <num>
+1:       1     1     1 0.875     1
+2:       0     1     1 1.000     1
+FVS-HI competition, share of origin x site cells by age:
+    planted   age qmd_falls ba_rises tph_rises
+      <int> <int>     <num>    <num>     <num>
+ 1:       1    10       1.0      1.0       1.0
+ 2:       1    20       1.0      1.0       1.0
+ 3:       1    40       0.6      1.0       0.6
+ 4:       1   100       0.0      1.0       0.0
+ 5:       1   200       0.0      0.6       0.0
+ 6:       0    10       0.0      1.0       1.0
+ 7:       0    20       0.0      1.0       1.0
+ 8:       0    40       0.0      1.0       0.0
+ 9:       0   100       0.0      1.0       0.0
+10:       0   200       0.0      1.0       0.0
+done 110d

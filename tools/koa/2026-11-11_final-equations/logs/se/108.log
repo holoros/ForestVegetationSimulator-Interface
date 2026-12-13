@@ -1,0 +1,5 @@
+23:01:35 route 1 shape k 0.0266 p 2.065; rows 1838 plots 339 
+    Estimate   Std. Error
+k 0.02657843 0.0008707234
+p 2.06549983 0.0444520075
+tau 0.99 line: bootstrap resamples 2000 SD b0 0.328 SD b1 0.119 

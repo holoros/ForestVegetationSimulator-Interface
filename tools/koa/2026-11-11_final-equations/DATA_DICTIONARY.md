@@ -104,6 +104,18 @@ Abbreviations used throughout: BA, basal area of live koa; TPH, live koa stems p
 
 **Table 8.** The 200-year grid behind the Forest Solutions yield workbook and its summaries, written by script 72 (`72_workbook_1150.R`) with 1.15.1 coefficients. Rows: 9,600, 48, 48 and 4. Columns and meanings are those of Tables H6 to H9 below, with one change: the starting list is the rule-picked planted visit of Table 3 (37 trees) in place of an 11-tree list, still rescaled to a QMD of 7.24 cm. Site classes keep BYI 450, 340, 230 and 120 Mg ha⁻¹.
 
+## BYI_1151.tif (Zenodo 1.15.8)
+
+Single-band GeoTIFF, float32, 30 m, the grid of `BYI_all.tif` (12,091 × 18,034 cells). Value: the adjusted BYI (Mg ha⁻¹) of the 1.15.1 growth equations, the Chapman-Richards asymptote adjusted for relative density. Kona forest inside the Kona koa polygon; statewide forest elsewhere. Cells without mapped soils (0.8% of land cells) are nodata.
+
+## out/se/109_data_summary.csv
+
+One row per data source. `records` and `installations` are counts; for DBH (cm), HT (m), BAPH (m² ha⁻¹) and BYI (Mg ha⁻¹): `_n`, `_mean`, `_sd`, `_min`, `_max` over live-tree records; `dead_pct` is the share of tree records recorded dead.
+
+## out/fvshi_bakuzis/
+
+`traj_fvs_d1.csv` to `traj_fvs_d4.csv` and `traj_ref_d1.csv` to `traj_ref_d4.csv`: one row per origin, site (BYI, Mg ha⁻¹) and age (years) for starting density class 1 to 4, with HT (m, basal-area weighted), TPH (stems ha⁻¹), BAPH (m² ha⁻¹), QMD (cm) and VOL (m³ ha⁻¹, 0.40 × BAPH × HT). `parity_fvs_reference.csv`: relative difference between FVS-HI and the R reference by horizon. `site_order_fvs.csv` and `competition_fvs.csv`: the site-ordering and density tests. `bakuzis_*.txt`: output of the bundled Bakuzis check.
+
 ## Files of version 1.13.0 (historical)
 
 The tables below describe the files of November 11, 2026 in `out/` and `workbook/`. Their numbers carry the prefix H.

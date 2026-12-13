@@ -1,6 +1,6 @@
 # $Id: HiGy.R 3968 2026-02-10 10:36:05Z benrice $
 ################################################################################
-# v0.5.0
+# v0.4.0-1151
 #
 # Hawaii Variant of the Forest Vegetation Simulator (FVS-HI)
 #
@@ -16,31 +16,20 @@
 library(dplyr) # needed arrange, mutate, left_join, tibble, select, group_by, summarise, ungroup, case_when, all_of
 library(purrr) # needed for pmap_*
 
-VersionTag = "HiGyV0.5.2"
+VersionTag = "HiGyV0.4.0-1151"
 
 ##############################
 #### major update summary ####
 ####
 
-# version 0.5.2 (2026-11-22)
-  # Parameters from koa v142: site variable BYI recomputed (statewide or Kona C2 forest retrained without the
-      # 474 duplicate Eq. 1 rows; FIA training plots carry out-of-bag predictions); maximum SDI, height, height
-      # increment, diameter increment and mortality refit; forms unchanged; crown base E3e and ingrowth unchanged
-
-# version 0.5.1 (2026-11-21)
-  # Parameters from koa 1.15.0: BYI for the 53 Kapapala plots predicted from their own climate and soils
-      # (statewide C2 forest) in place of one fill value; maximum SDI, height, height increment, diameter
-      # increment and mortality refit; forms unchanged; crown base E3e unchanged
-
-# version 0.5.0 (2026-11-20)
-  # Equations and parameters from the koa model of record (Zenodo 1.14.1)
+# version 0.4.0-1151 (development; koa equations 1.15.1)
   # Maximum SDI predicted from BYI and origin; relative density competition
-  # Height- asymptote from BYI shared with height increment 
-  # Height to crown base- logistic in slenderness and koa competition, refit to crown base HT x (1 - CR) from the
-      # FIA crown ratio (koa 1.14.3, E3e, 2026-11-21); the 1.14.2 fit had used crown length HT x CR
-  # Diameter increment- refit parameters and modified calculation 
-  # Height increment- asymptote form 
+  # Height- asymptote from BYI, shared with height increment
+  # Height to crown base- logistic in slenderness and koa competition, fitted to crown base HT x (1 - CR)
+  # Diameter increment- refit parameters and modified calculation
+  # Height increment- asymptote form
   # Mortality- tree-level annual mortality replaces the three-stage plot model
+  # BYI is the relative density adjusted index of koa 1.15.1
 
 # version 0.4.0 (2026-10-14)
   # Height- refit parameters and changed relative diameter definition 

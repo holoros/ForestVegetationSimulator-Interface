@@ -1,0 +1,8 @@
+    origin  runs whole_min whole_max late_mean late_sd late_min late_max
+    <char> <int>     <num>     <num>     <num>   <num>    <num>    <num>
+1: natural    20     -2.35     -1.49     -2.36   0.144    -2.54    -2.04
+2: planted    20     -1.91     -1.01     -2.60   0.250    -2.95    -2.30
+   mid_mean mid_min mid_max
+      <num>   <num>   <num>
+1:    -1.86   -2.13   -1.45
+2:    -1.82   -2.09   -1.30

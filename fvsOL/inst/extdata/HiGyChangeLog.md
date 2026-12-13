@@ -1,5 +1,15 @@
 # HiGy.R changelog 
 
+### Version 0.4.0-1151
+
+#### Growth equations
+- Development version of production 0.4.0 with the koa model of record 1.15.1. Code and parameters are those of the entries
+  0.5.0 to 0.5.2 below, which were numbered ahead of the production series; the version tag is now `HiGyV0.4.0-1151`.
+- Test (December 12, 2026): customRun_fvsRunHi.R through rFVS with hi.key on the nine-stand test database; FVS_Summary2
+  (99 rows) and FVS_TreeList (5,335 rows) are identical to the 0.5.2 run.
+- Bakuzis assessment (December 12, 2026): 40 stands, 200 years; equal to the R reference implementation to 3.1e-06 in basal area at
+  every age (tools/koa/2026-11-11_final-equations/notes/2026-12-12_fvshi-bakuzis-assessment_RUN.md).
+
 ### Version 0.5.2
 
 #### Growth equations
