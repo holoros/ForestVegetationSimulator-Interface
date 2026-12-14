@@ -30,7 +30,7 @@ def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
     fig = plt.figure(figsize=(9.2, 5.2), dpi=300, facecolor="#f9f8f4")
     gs = fig.add_gridspec(1, 2, left=.075, right=.965, bottom=.18, top=.75,
-                          width_ratios=[1.18, 1], wspace=.32)
+                          width_ratios=[1.18, 1], wspace=.56)
     ax = fig.add_subplot(gs[0, 0]); bx = fig.add_subplot(gs[0, 1])
     for a in (ax, bx):
         a.set_facecolor("#f9f8f4")
