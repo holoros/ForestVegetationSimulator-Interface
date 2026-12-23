@@ -18,4 +18,4 @@ for (r in seq_len(nrow(sc))) { s <- sc[r]; L <- if (s$pl == 1) { data.table(DBH 
   Mm <- apply(M, 2, mai); Pm <- apply(M, 2, pai)
   res[[r]] <- data.table(origin = s$origin, byi = s$byi, year = yrs, tph0 = sum(ex0), agb = A0, mai = mai(A0), pai = pai(A0), agb_lo = apply(M, 1, quantile, .05), agb_hi = apply(M, 1, quantile, .95), mai_lo = apply(Mm, 1, quantile, .05), mai_hi = apply(Mm, 1, quantile, .95), pai_lo = apply(Pm, 1, quantile, .05, na.rm = TRUE), pai_hi = apply(Pm, 1, quantile, .95, na.rm = TRUE), ndraw = ND2)
   cat(s$origin, s$byi, "done\n") }
-out <- rbindlist(res); fwrite(out, "out/origin_agb_76.csv"); cat("76 done\n")
+out <- rbindlist(res); fwrite(out, "out/origin/origin_agb_76.csv"); cat("76 done\n")

@@ -1,5 +1,5 @@
 suppressMessages({library(data.table); library(ggplot2); library(patchwork)})
-d <- fread("out/origin_agb_76.csv")[year >= 1 & year <= 60]
+d <- fread("out/origin/origin_agb_76.csv")[year >= 1 & year <= 60]
 d[, `:=`(origin = factor(origin, c("Natural", "Planted"), c("Natural origin", "Planted")), byif = factor(byi))]
 cols <- c("170" = "#c5a55a", "317" = "#3f8f5a", "400" = "#1a3d28", "116" = "#c5a55a", "159" = "#3f8f5a", "308" = "#1a3d28")
 ex <- data.table(origin = factor(c("Natural origin", "Planted"), levels = levels(d$origin)), x0 = c(33, 10))
@@ -16,4 +16,4 @@ pm <- mk("mai", expression("MAI (Mg ha"^-1 * " yr"^-1 * ")"), c(0, 20), "a"); pp
 lg <- data.table(o = rep(c("Natural origin", "Planted"), each = 3), byi = c(170, 317, 400, 116, 159, 308), x = rep(1:3, 2), y = rep(c(2, 1), each = 3))
 pl <- ggplot(lg, aes(x, y, colour = factor(byi))) + geom_segment(aes(x = x, xend = x + .6, yend = y), linewidth = 1.6) + geom_text(aes(x = x + .7, label = byi), hjust = 0, size = 4.2, colour = "grey15") + geom_text(data = data.table(x = 0.9, y = c(2, 1), l = c("Natural origin, BYI", "Planted, BYI")), aes(x, y, label = l), inherit.aes = FALSE, hjust = 1, size = 4.2, fontface = "bold", colour = "#1a3d28") + scale_colour_manual(values = cols, guide = "none") + coord_cartesian(xlim = c(-1.6, 4.2), ylim = c(0.4, 2.6)) + theme_void()
 fig <- (pm / pp / pl) + plot_layout(heights = c(1, 1, .2))
-ggsave("out/origin_mai_pai_fig8.png", fig, width = 9, height = 7.6, dpi = 300, bg = "white"); ggsave("out/origin_mai_pai_fig8.pdf", fig, width = 9, height = 7.6, bg = "white"); cat("fig8 done\n")
+ggsave("out/origin/origin_mai_pai_fig8.png", fig, width = 9, height = 7.6, dpi = 300, bg = "white"); ggsave("out/origin/origin_mai_pai_fig8.pdf", fig, width = 9, height = 7.6, bg = "white"); cat("fig8 done\n")
