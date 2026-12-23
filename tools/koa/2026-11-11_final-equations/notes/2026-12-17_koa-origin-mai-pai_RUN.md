@@ -1,0 +1,7 @@
+# Natural and planted origin projections of aboveground biomass, MAI and PAI (manuscript v161, Fig. 7)
+
+Script 76 projects the Eq. 1 to 7 system for 100 years from a natural origin pole stand (2,108 stems per ha, QMD 13.2 cm, with ingrowth) and a planted young stand (494 stems per ha, QMD 7.24 cm) at three BYI levels each, with 150 Monte Carlo draws per line (`onedraw(..., site = TRUE)`). Biomass follows Chave et al. 2014 with wood density 0.55 g cm-3. MAI is the gain in biomass since the starting state divided by years, so the two origins are comparable; it differs from the Table 6 MAI (total biomass over years). Script 77 draws the earlier titled version and script 78 the manuscript Fig. 7 (no title; caption in the manuscript). `origin_agb_76.csv` holds the aggregate trajectories (no plot keys or coordinates). Script 98 draws manuscript Fig. 3 and Fig. 4 of v159.
+
+Seed source, site preparation and weed control are not represented in the model; the higher planted increments are not tested against them. A rerun of the planted workbook case agrees with the workbook within about 2 percent.
+
+Each draw combines one joint bootstrap row, a plot increment multiplier, tree-year variation, a plot mortality multiplier and, because `site = TRUE`, a plot deviation in SDImax. Run scripts 77 and 78 from the `2026-11-11_final-equations` folder with data.table, ggplot2 and patchwork installed; script 76 also needs the fit frames, which are not public.
