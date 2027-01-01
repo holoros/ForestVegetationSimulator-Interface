@@ -1496,7 +1496,7 @@ calc_dht = function(tree.data, plot.data, csi = stand$csi,
                   dht.b0.spp = dht.spp.df$dht.b0.spp[idx],
                   dht.b2.spp = dht.spp.df$dht.b2.spp[idx],
       # Calculate height increment (FVS-ACD 14.3 form when use.dht.v143 is TRUE)
-      dht = if (isTRUE(use.dht.v143) && isTRUE(is.finite(esi))) dht_v143(sp, ht, cr, bal, ccfl, esi) else
+      dht = if (isTRUE(use.dht.v143) && isTRUE(is.finite(esi))) ifelse(ht < 5, dht(ht, cr, ccfl, csi, dht.b0.spp, dht.b2.spp), dht_v143(sp, ht, cr, bal, ccfl, esi)) else
               dht(ht, cr, ccfl, csi, dht.b0.spp, dht.b2.spp))
   
   # Post-thinning modifier
@@ -3471,7 +3471,7 @@ calc_sdi_max = function(plot.data, tree.data, csi, elev, sdi.max.stand = NA_real
   ## SDI max
   # Weiskittel & Kuehne (2019) 
   sdi_max_weiskittel = function(ba.perc.hw, meansg, dbh.range, spp.div, elev, csi) {
-    sdimax = 475.2079 - 1.5908 * ba.perc.hw - 236.9051 * log(meansg) + 
+    sdimax = 475.2079 - 1.5908 * ba.perc.hw * 100 - 236.9051 * log(meansg) + 
       50.3299 * sqrt(dbh.range) + 13.5202 * spp.div + 
       0.0685 * elev - 2.8537 * sqrt(elev) + 222.7836 / csi
     
