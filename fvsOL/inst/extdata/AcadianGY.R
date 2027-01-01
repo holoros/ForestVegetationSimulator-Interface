@@ -3127,8 +3127,8 @@ validate_tree = function(tree) {
 #' @param ingrowth.tree.id Integer: Ingrowth first tree id (default 5000)
 #' @param use.vol Logical or character: Use Acadian volume calculation. Accepts TRUE/FALSE or 'Yes'/'No'/'Y'/'N' (default FALSE)
 #' @param use.treemort.v143 Logical or character: Use the annual tree mortality equation (default TRUE)
-#' @param use.dg.v143 Logical or character: Use the diameter increment equation with site index (default TRUE)
-#' @param use.dht.v143 Logical or character: Use the height increment equation with site index (default TRUE)
+#' @param use.dg.v143 Logical or character: Use the diameter increment equation with site index (default FALSE)
+#' @param use.dht.v143 Logical or character: Use the height increment equation with site index (default FALSE)
 #' @param use.mort.harvest.v144 Logical or character: Post-harvest mortality multiplier, used with use.treemort.v143 (default TRUE)
 #' @param use.mort.hwclass.v144 Logical or character: Hardwood form and risk class mortality multiplier, used with use.treemort.v143 (default TRUE)
 #' @param use.mort.beech.v144 Logical or character: Beech mortality multiplier, used with use.treemort.v143 (default TRUE)
@@ -3159,8 +3159,8 @@ make_ops = function(verbose = FALSE,
                     ingrowth.tree.id = 5000,
                     use.vol = FALSE,
                     use.treemort.v143 = TRUE,
-                    use.dg.v143 = TRUE,
-                    use.dht.v143 = TRUE,
+                    use.dg.v143 = FALSE,
+                    use.dht.v143 = FALSE,
                     use.mort.harvest.v144 = TRUE,
                     use.mort.hwclass.v144 = TRUE,
                     use.mort.beech.v144 = TRUE,

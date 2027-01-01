@@ -56,8 +56,8 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
                    sbw.dur = runOps$uiAcadianSBW.DUR,
                    use.vol = runOps$uiAcadianVolume == 'Acadian',
                    use.treemort.v143 = dplyr::coalesce(runOps$uiAcadianTreeMort143, 'Yes'),
-                   use.dg.v143 = dplyr::coalesce(runOps$uiAcadianDG143, 'Yes'),
-                   use.dht.v143 = dplyr::coalesce(runOps$uiAcadianDHT143, 'Yes'),
+                   use.dg.v143 = dplyr::coalesce(runOps$uiAcadianDG143, 'No'),
+                   use.dht.v143 = dplyr::coalesce(runOps$uiAcadianDHT143, 'No'),
                    use.mort.harvest.v144 = dplyr::coalesce(runOps$uiAcadianMortHarvestV144, 'Yes'),
                    use.mort.hwclass.v144 = dplyr::coalesce(runOps$uiAcadianMortHwclassV144, 'Yes'),
                    use.mort.beech.v144 = dplyr::coalesce(runOps$uiAcadianMortBeechV144, 'Yes'))
@@ -500,8 +500,9 @@ cat ("in uiAcadian uiAcadianVolume=",
               fvsRun$uiCustomRunOps$uiAcadianSBW.YR   = "2020"
   if (is.null(fvsRun$uiCustomRunOps$uiAcadianSBW.DUR))
               fvsRun$uiCustomRunOps$uiAcadianSBW.DUR  = "10"
-  for (i in c('uiAcadianTreeMort143', 'uiAcadianDG143', 'uiAcadianDHT143',
-              'uiAcadianMortHarvestV144', 'uiAcadianMortHwclassV144', 'uiAcadianMortBeechV144'))
+  for (i in c('uiAcadianDG143', 'uiAcadianDHT143'))
+    if (is.null(fvsRun$uiCustomRunOps[[i]])) fvsRun$uiCustomRunOps[[i]] = 'No'
+  for (i in c('uiAcadianTreeMort143', 'uiAcadianMortHarvestV144', 'uiAcadianMortHwclassV144', 'uiAcadianMortBeechV144'))
     if (is.null(fvsRun$uiCustomRunOps[[i]])) fvsRun$uiCustomRunOps[[i]] = 'Yes'
   for (i in c('uiAcadianSDIMAX', 'uiAcadianECO', 'uiAcadianJURIS'))
     if (is.null(fvsRun$uiCustomRunOps[[i]])) fvsRun$uiCustomRunOps[[i]] = ''
