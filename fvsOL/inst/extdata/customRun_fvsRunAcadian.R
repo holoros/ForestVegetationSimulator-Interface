@@ -195,7 +195,8 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
       cr_rows = tree %>% 
         dplyr::filter(tree %in% dub.cr.idx)
       
-      tree.aftrdub$cratio[cr_rows$tree] = cr_rows$pcr * -1
+      # At stop point 1 FVS crown imputation has already run. No need for negative crown ratio.
+      tree.aftrdub$cratio[cr_rows$tree] = cr_rows$pcr 
     }
     fvsSetTreeAttrs(tree.aftrdub[, c("ht","cratio")])
   }
@@ -226,7 +227,7 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
     stdInfo = fvsGetEventMonitorVariables(c("site","year","cendyear","elev"))
     std.id  = fvsGetStandIDs()
     
-    # FVS-ACD 14.3 per-stand inputs from runOps (one value, or values named by stand id)
+    # per-stand inputs from runOps
     sid.ro = trimws(std.id[['standid']])
     .GlobalEnv$ops$sdimax.brms = suppressWarnings(as.numeric(ro_stand(runOps$uiAcadianSDIMAX, sid.ro)))
     .GlobalEnv$ops$eco.l3 = as.character(ro_stand(runOps$uiAcadianECO, sid.ro))
@@ -247,7 +248,7 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
                                 elev = elev, 
                                 region = 'ME')
     
-    .GlobalEnv$stand$esi = as.numeric(stdInfo[['site']]) * FTtoM   # stand site index (m), read as ESI by the 14.3 increments
+    .GlobalEnv$stand$esi = as.numeric(stdInfo[['site']]) * FTtoM   # site index (m)
     
      if(!exists('stand')){
        cat("\n=== !!!!!!!!! stand object failed !!!!!!!!! ===\n")
@@ -262,7 +263,7 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
      
     #set/reset THINMOD based on pre and post event monitor variables
     if (ops$use.thin.mod == TRUE || isTRUE(ops$use.treemort.v143.cut) ||
-        (isTRUE(ops$use.treemort.v143) && isTRUE(ops$use.mort.harvest.v144)))   # thin.year also feeds the 14.3 cut term and the 14.4 post-harvest multiplier
+        (isTRUE(ops$use.treemort.v143) && isTRUE(ops$use.mort.harvest.v144)))
     {
       thinning = fvsGetEventMonitorVariables(c("bba","aba","badbh","aadbh","rtpa"))
       if (thinning["rtpa"] > 0) {
