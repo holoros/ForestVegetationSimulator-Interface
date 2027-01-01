@@ -314,7 +314,7 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
     # create ACD tree list and remove invalid tree records
       orgtree= make_acd_tree(orgtree, 
                              num.plots=as.numeric(room[['nplots']]), 
-                             calib.fvs)   # tree.list, num.plots, calib.spp
+                             .GlobalEnv$calib.fvs)   # tree.list, num.plots, calib.spp
         
       tree= validate_acd_tree_status(orgtree)  # tree.list, acd.species
     

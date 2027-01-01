@@ -24,6 +24,7 @@ AcadianVersionTag = "AcadianV14.4"
   # added diameter increment and height increment equations that use site index
   # added stand inputs for maximum SDI, ecoregion and jurisdiction
   # sdi_max_weiskittel() uses percent hardwood basal area (0-100)
+  # custom_Run passes the current FVS species multipliers (BAIMULT, HTGMULT, MORTMULT) to make_acd_tree()
 
 # 12.5.1
   # added code to prevent NA summary values
